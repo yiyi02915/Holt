@@ -4,9 +4,9 @@
 
 **When a listener interrupts a side answer with “go on”, can Holt return to the original task?** A new requested term occurred in 15/16 revised sessions and 1/16 earlier sessions. Both versions stopped twice in all 16 pairs.
 
-[![Holt demonstration](demo/cover.jpg)](https://github.com/yiyi02915/Holt/releases/download/v2.0.0/Holt_Demo.mp4)
+[![Holt demonstration](demo/cover.jpg)](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4)
 
-[Download demo · 02:37](https://github.com/yiyi02915/Holt/releases/download/v2.0.0/Holt_Demo.mp4) · [Scenes and expected behavior](demo/) · [Bilingual subtitles](demo/Holt_Demo.srt) · [Release v2.0.0](https://github.com/yiyi02915/Holt/releases/tag/v2.0.0)
+[Download demo · 02:37](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4) · [Scenes and expected behavior](demo/) · [Bilingual subtitles](demo/Holt_Demo.srt) · [Release v2.0.1](https://github.com/yiyi02915/Holt/releases/tag/v2.0.1)
 
 Holt keeps speaking through brief listener acknowledgments such as “嗯” and “对”. When the listener takes the floor, Holt can pause, answer a side question and resume from the first unfinished sentence. The browser reports how many audio samples it played. The controller uses that position to separate the completed prefix from the remaining reply.
 
@@ -16,13 +16,13 @@ Holt saves the original task while answering a side question. If the user says �
 
 Both versions stopped twice on all 16 matched topics. An independent transcript of played audio contained a new requested term in **1/16** earlier sessions and **15/16** revised sessions. The revision mentioned all four items in order in **13/16**. A separate control waited for completion and passed 15/16 on literal progress with **zero** second interruptions. These are regression checks with one synthetic voice on familiar topics.
 
-See [speech evidence and protocols](voice_eval/README.md). From the root of this revision, use Python 3.10+ and run the following commands. The first installs NumPy. The second checks the new recordings and the earlier system comparison.
+See [speech evidence and protocols](voice_eval/README.md). Use Python 3.10 or later. The commands below obtain the tagged source, install NumPy and check [all four report tables](docs/tables.md) against the released evidence. The two speech comparisons and the fixed replay are scored separately.
 
 ```bash
-git clone --depth 1 --branch v2.0.0 https://github.com/yiyi02915/Holt.git
+git clone --depth 1 --branch v2.0.1 https://github.com/yiyi02915/Holt.git
 cd Holt
 python -m pip install -r voice_eval/requirements.txt
-python -X utf8 -B voice_eval/verify.py
+python -X utf8 -B verify_report.py
 ```
 
 No GPU is needed to check the reported results. Each of 16 topics has three sessions. Each interruption requires at least one 20 ms frame of simultaneous speech and an ordered stop. The second interruption must precede completion of the aside. Median cue onset to a hold in the revised condition was 840 ms, maximum 1,740 ms. See the [main table](voice_eval/strict/results/summary.csv), [paired counts](voice_eval/strict/results/matched.csv) and [new session guide](voice_eval/README.md#run-new-sessions). Keep using this checkout for the earlier experiments below.

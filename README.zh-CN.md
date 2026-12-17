@@ -4,9 +4,9 @@
 
 **插问还在回答时，用户说“接着讲”，应该接回哪件事？** 在 16 个配对话题上，新版 Holt 有 15 次说出了原任务的新关键词，旧版有 1 次。两版都完成了 16 次二次截停。
 
-[![Holt demonstration](demo/cover.jpg)](https://github.com/yiyi02915/Holt/releases/download/v2.0.0/Holt_Demo.mp4)
+[![Holt demonstration](demo/cover.jpg)](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4)
 
-[下载视频 · 02:37](https://github.com/yiyi02915/Holt/releases/download/v2.0.0/Holt_Demo.mp4) · [剧本和预期行为](demo/) · [双语字幕](demo/Holt_Demo.srt) · [版本 v2.0.0](https://github.com/yiyi02915/Holt/releases/tag/v2.0.0)
+[下载视频 · 02:37](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4) · [剧本和预期行为](demo/) · [双语字幕](demo/Holt_Demo.srt) · [版本 v2.0.1](https://github.com/yiyi02915/Holt/releases/tag/v2.0.1)
 
 Holt 用浏览器已播放的采样点数记录进度。用户说“嗯”“对”一类简短附和时，系统尽量保持连续播放。用户明确要求停下时，系统保留原问题、最后完整播放的句子和未完成内容。用户可以插问，再说“继续”从未说完的那句话接着听。
 
@@ -16,13 +16,13 @@ Holt 用浏览器已播放的采样点数记录进度。用户说“嗯”“对
 
 在 16 个已知话题中，两版都完成了 16 次真实的二次截停。独立转写实际播放的音频后，旧版有 1/16 出现原任务新增关键词，新版为 15/16。按语义检查四项是否依次提及，新版为 13/16。等待插问播完再继续的对照组也有 15/16 出现新关键词，只有第一次打断。以上为单一合成女声的开发回归。
 
-[语音实验目录](voice_eval/README.md) 内分开保存了[二次打断](voice_eval/strict/README.txt)与[常规交互](voice_eval/regular/README.txt)。在当前修订版根目录使用 Python 3.10 及以上版本核对数据。
+[语音实验目录](voice_eval/README.md) 内分开保存了[二次打断](voice_eval/strict/README.txt)与[常规交互](voice_eval/regular/README.txt)。用 Python 3.10 及以上版本运行下方命令，按报告顺序核对[全部四张表](docs/tables.md)。脚本分别核算最新语音回归、早期受控回放、常规对照和新版延迟。
 
 ```bash
-git clone --depth 1 --branch v2.0.0 https://github.com/yiyi02915/Holt.git
+git clone --depth 1 --branch v2.0.1 https://github.com/yiyi02915/Holt.git
 cd Holt
 python -m pip install -r voice_eval/requirements.txt
-python -X utf8 -B voice_eval/verify.py
+python -X utf8 -B verify_report.py
 ```
 
 重算主指标无需显卡。16 个话题各有三条会话，共 48 条双向录音。每次打断必须出现至少一个 20 毫秒双向同时有声帧和有效截停，且第二次开口时插问尚未完成。新版在第二次开口到收到暂缓播放事件之间的中位时间是 840 毫秒，最长 1,740 毫秒。详见[主表](voice_eval/strict/results/summary.csv)、[配对表](voice_eval/strict/results/matched.csv)和[重新生成会话](voice_eval/README.md#run-new-sessions)。以下旧实验直接使用同一个仓库。

@@ -1,6 +1,6 @@
-# Holt | Experimental supplement
+# Earlier frozen replay · Table 2
 
-The question is whether a Mandarin assistant can recover an interrupted plan by recording the last sentence the client finished playing. In five matched conditions, Holt completed 51/80 tasks, stop alone completed 13/80 and a timer completed 51/80. The timing stress tests distinguish the last two memory policies.
+For the current paired speech study, [start here](../README.md). To reproduce all four report tables from the repository root, run `python -X utf8 -B verify_report.py` after installing `voice_eval/requirements.txt`. This folder retains the earlier five-policy comparison. Its historical timing records describe a separate build.
 
 [Source code and test inputs](https://github.com/yiyi02915/Holt) · [Synthetic speech and cached records](https://github.com/yiyi02915/Holt/releases/tag/v1.0.0)
 
@@ -32,7 +32,7 @@ The script verifies the original data checksums before scoring. It prints the fi
 
 For the full CPU replay use Linux with Python 3.10, Git, Bash and curl. Start in a fresh directory.
 
-    git clone --branch v1.0.0 --depth 1 https://github.com/yiyi02915/Holt.git
+    git clone --branch v2.0.1 --depth 1 https://github.com/yiyi02915/Holt.git
     cd Holt
     python3.10 -m venv .venv
     .venv/bin/python -m pip install -r replay/requirements.txt

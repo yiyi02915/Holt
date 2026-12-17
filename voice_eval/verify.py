@@ -63,7 +63,9 @@ def regular():
             def frac(z):return f'{count(z,key)}/{len(z)}'
             check((frac(q),frac(both))==(allrow[col],subrow[col2]),sysname+' '+key)
             print('regular',sysname,key,frac(q),frac(both))
-        questions=[r for r in group if r['kind']=='ask' and r['id'] in shared]
+        all_questions=[r for r in group if r['kind']=='ask']
+        check(f"{count(all_questions,'return_task')}/16"==allrow['ask_return'],sysname+' all side questions')
+        questions=[r for r in all_questions if r['id'] in shared]
         expected=14 if sysname=='holt' else 9
         check(len(questions)==14 and count(questions,'answer')==14 and
               count(questions,'return_task')==expected and

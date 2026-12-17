@@ -13,7 +13,7 @@ old 用未改代码，在插问回答期间播放“继续”。mid 换成新版
 codes.tsv 的四列是匿名编号、指令前提及的要点、恢复后提及的要点、是否直接回到主任务。1 到 4 对应输入中的四项，- 代表无。按独立转写进行单次助手语义复核，允许同义表达与明显谐音。未做双盲人工听评。一个要点在未完成的句子中已被提及也算提过，部分句重播与完整句重复应区分。逐条核对以两路 wav 为准。数字问题只检验基本答案。讲出更多要点、按顺序讲完四项和逐字接回断点是不同主张。重新转写、边界误差或其他评阅者可能改变个别结果。
 
 可复现范围
-本地离线打分不需要模型。重新跑整条语音链路需已有 Holt 推理服务和相应环境。版本见 versions.txt。从 v2.0.0 的仓库根目录执行 python -B voice_eval/prepare.py ../holt-run 自动建立旧版、新版与全空的结果目录，再按上级目录 README.md 设置 PYTHONPATH 后进入新目录。按仓库说明启动模型服务，设置 HOLT_FAST_TTS=1。以 Python 3.10 运行 python -uB run_checked.py 2。脚本检查导入的旧版与新版代码哈希，已存在的对话会跳过。独立转写使用单独的 Qwen ASR 环境，设置环境变量 HOLT_EVAL_MODELS 指向本机权重根目录，执行 python -uB annotate.py。新音频必须独立复核并重建 codes.tsv 后再执行 python -B score.py --write。原服务目录保持不变。
+本地离线打分不需要模型。重新跑整条语音链路需已有 Holt 推理服务和相应环境。版本见 versions.txt。从 v2.0.1 的仓库根目录执行 python -B voice_eval/prepare.py ../holt-run 自动建立旧版、新版与全空的结果目录，再按上级目录 README.md 设置 PYTHONPATH 后进入新目录。按仓库说明启动模型服务，设置 HOLT_FAST_TTS=1。以 Python 3.10 运行 python -uB run_checked.py 2。脚本检查导入的旧版与新版代码哈希，已存在的对话会跳过。独立转写使用单独的 Qwen ASR 环境，设置环境变量 HOLT_EVAL_MODELS 指向本机权重根目录，执行 python -uB annotate.py。新音频必须独立复核并重建 codes.tsv 后再执行 python -B score.py --write。原服务目录保持不变。
 局限：相同合成女声，四种插问、四种恢复录音跨话题复用。仅验证触发“继续”应返回先前主任务的交互约定。旧版和新版同时改了续答目标选择与短命令同音复核，不能单独归因给其中一项。没有对其他模型跑同一条二次打断协议，不能当作官方排行榜或与其他系统的二次打断胜率。
 
 附加分析

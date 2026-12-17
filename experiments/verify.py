@@ -125,7 +125,7 @@ def audit_breakdowns(cases, scores):
         "double": (2, .46, [5, 1, 1, 13, 13]),
     }
     assert Counter(c["script"]["split"] for c in cases) == {"main": 60, "transfer": 20}
-    print("Tables 1 and 2. Task successes per scenario, out of 16 (A B C0 E C)")
+    print("Table 2. Task successes per scenario, out of 16 (A B C0 E C)")
     for kind, (target, fraction, counts) in specs.items():
         indices = [i for i,c in enumerate(cases) if c["script"]["scenario"] == kind]
         assert len(indices) == len({cases[i]["script"]["topic"] for i in indices}) == 16
@@ -241,7 +241,7 @@ def replay():
     assert norm(b22["recall"]) == "我还没有说完第一句话"
     assert norm(b22["played"] + b22["reply"]).count("沙滩") == 2
     bootstrap(scores)
-    print("Table 3. Timer and playback out of 64")
+    print("Section 5. Timer and playback out of 64")
     for new, delay, count in [(False, 0, 64), (False, 400, 62), (False, 1400, 60), (True, 0, 62)]:
         data = [check_boundary(c, new, delay) for c in interrupted]
         a, b = sum(r[0] for r in data), sum(r[1] for r in data)
@@ -272,7 +272,7 @@ def timing():
         assert [round(m) for m in med] == target and passed == n
         if tag == "after":
             assert sorted(float(r["stall_ms"]) for r in rows) == [0, 0, 0, 0, 40]
-        print("Table 4.", tag, med, passed, "of 5 passed")
+        print("Earlier loopback (supplement).", tag, med, passed, "of 5 passed")
         for subset, size, expected in (("commands",15,clip_count), ("negative",12,12)):
             subset_rows = [r for r in table("commands.csv") if r["version"] == tag and r["subset"] == subset]
             count = sum(x["expected"] == x["actual"] for x in subset_rows)
@@ -289,7 +289,7 @@ def timing():
     result = [round((x - start) / 1000, 2) for x in clips + [mute]]
     latency = round((mute - clips[-1]) / 1000, 2)
     assert result == [.35, 1.36, 3.11, 3.59] and latency == .48
-    print("Figure 3. Clip starts and mute in seconds:", result, "delay", latency)
+    print("Earlier browser trace (supplement). Clip starts and mute in seconds:", result, "delay", latency)
 
 
 if __name__ == "__main__":

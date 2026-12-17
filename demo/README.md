@@ -1,6 +1,6 @@
 # Holt demonstration
 
-[Download the 1080p film](https://github.com/yiyi02915/Holt/releases/download/v2.0.0/Holt_Demo.mp4) · [MP4 in the repository](Holt_Demo.mp4) · [English and Chinese subtitles](Holt_Demo.srt) · [Full test instructions](../voice_eval/instructions.csv)
+[Download the 1080p film](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4) · [MP4 in the repository](Holt_Demo.mp4) · [English and Chinese subtitles](Holt_Demo.srt) · [Full test instructions](../voice_eval/instructions.csv)
 
 The first two scenes are edited extracts from separate real-model WebSocket sessions with synthetic Mandarin user speech. Time between turns is shortened, so use the [original measurements](../voice_eval/latency_medians.csv) for timing. The city walk is a continuous recording of the browser with synthetic microphone input. The demo illustrates behavior. The two result screens summarize separate fixed-input studies.
 
