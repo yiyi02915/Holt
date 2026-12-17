@@ -1,4 +1,6 @@
-# Five test conversations
+[Current 48 speech test scripts and expected outcomes](../voice_eval/instructions.csv) · [Timing and review rules](../voice_eval/README.md)
+
+# Five earlier controlled replay conversations
 
 Use Mandarin for the prompts below. In the live demo, start a fresh chat and turn on the microphone. Headphones help avoid speaker echo. To compare an exact saved response, look up its three-digit ID in `replays.json` under policy C. The English text describes the expected actions. Start with a fresh conversation for each script. A replay uses the specified sentence fraction. During a live demo, interrupt within the indicated sentence and judge the reply against what the player finished.
 

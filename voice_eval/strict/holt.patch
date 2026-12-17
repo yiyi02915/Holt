@@ -1,0 +1,82 @@
+diff --git a/voice/engine.py b/voice/engine.py
+index fd8f71d..89bde98 100644
+--- a/voice/engine.py
++++ b/voice/engine.py
+@@ -73,12 +73,14 @@ class Session:
+                 self.commit()
+                 await self.event("complete",**self.memory())
+ 
+-    async def cut(self,forget=False):
++    async def cut(self,forget=False,*,on_interrupt=None):
+         turn=self.a.turn
+         if self.a.phase!=Phase.HOLD:return
+         self.a.decide(turn,'pause')
+         self.commit()
+-        self.coach.interrupted()
++        # Commit audible sentences first. A command can close an aside
++        # without making its unfinished tail the next resume target.
++        (on_interrupt or self.coach.interrupted)()
+         if forget:
+             self.coach.clear()
+             self.archive=None
+diff --git a/voice/talk.py b/voice/talk.py
+index ddb1d30..8dd003b 100644
+--- a/voice/talk.py
++++ b/voice/talk.py
+@@ -204,6 +204,13 @@ class Conversation:
+         self.rows=[]
+         self.advanced=0
+ 
++    def dismiss_active(self):
++        """End an aside, leaving the suspended replies in their original order."""
++        if isinstance(self.rows,LiveRows):
++            self.rows.cancel()
++        self.rows=[]
++        self.advanced=0
++
+     def checkpoint(self):
+         if self.deferred:return self.deferred,''
+         if self.stack:return self.stack[-1][0],self.stack[-1][2]
+@@ -360,7 +367,10 @@ class TalkSession(Listener,Session):
+         text=primary['text']
+         # Only a paused answer can justify disambiguating a short control phrase.
+         # Preserve a user's statement about money or a place as ordinary chat.
+-        if (not self.overlapping() and (self.coach.stack or self.coach.deferred or self.awaiting_resume)
++        # A short homophone can also occur while an aside is still playing.
++        # Require a suspended reply and an independent ASR pass for that case.
++        retry_overlap=self.overlapping() and bool(self.coach.stack) and key(text) in ('积蓄','急需')
++        if ((not self.overlapping() or retry_overlap) and (self.coach.stack or self.coach.deferred or self.awaiting_resume)
+                 and not ACK_WORDS.fullmatch(key(text))):
+             s=key(text)
+             if intent(text)=='chat' and re.fullmatch(
+@@ -368,13 +378,15 @@ class TalkSession(Listener,Session):
+                 primary['original']=text
+                 primary['text']='刚才说到哪里了？'
+             elif intent(text)=='chat' and 0<len(s)<=4 and len(pcm)<48500:
+-                money=bool(re.search(r'存钱|工资|存款|理财|积蓄|储蓄|薪水|收入',str(self.coach.checkpoint())))
++                money=bool(re.search(r'存钱|工资|存款|理财|积蓄|储蓄|薪水|收入',
++                                     str(self.coach.checkpoint())+self.coach.origin))
+                 if not money:
+                     alt=await one('asr',audio=encode(pcm),language='Chinese',context='这是中文语音对话。对方可能继续聊天，也可能要求暂停、回忆上一句或继续往下说。请如实转写原话。')
+                     primary['compute_ms']+=alt['compute_ms']
+-                    if intent(alt['text']) in {'resume','recall'}:
++                    if intent(alt['text']) in ({'resume'} if retry_overlap else {'resume','recall'}):
+                         primary['original']=text
+                         primary['text']=alt['text']
++                        if retry_overlap:return primary
+         # Pad only an ambiguous short clip for a neutral second decode. These
+         # zeros go to the recognizer only, never into endpoint timing or playout.
+         if (self.overlapping() and len(pcm)<38000 and len(key(text))<=6
+@@ -442,7 +454,10 @@ class TalkSession(Listener,Session):
+         start=now()
+         action=intent(text)
+         if self.a.phase==Phase.HOLD:
+-            await self.cut(self.mode=='C0')
++            # A direct "continue" refers to the reply already on the stack.
++            # Pausing the aside explicitly still saves it for a later resume.
++            resume_parent=self.mode=='C' and action=='resume' and bool(self.coach.stack)
++            await self.cut(self.mode=='C0',on_interrupt=self.coach.dismiss_active if resume_parent else None)
+         self.repeating=action in ('resume','recall','count_recall','recall_user')
+         if action in ('cancel','pause'):
+             if action=='cancel':self.end_task(False)
+

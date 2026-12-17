@@ -1,0 +1,17 @@
+Source: Holt at 0fd95a37728f2e1bc82dd57373519e073694df4d; production source copied into isolated packages.
+Cases: all 16 kind=ask, from the prior 16-topic Mandarin PCM evaluation, same task and waveform per matched topic.
+Live speech stack per Holt runtime: Silero VAD, Qwen3-ASR-0.6B, Qwen3.5-27B, CosyVoice-300M-SFT, 22.05 kHz.
+Input: Mandarin female synthetic TTS, 16 kHz. Output waveform evaluation: Qwen3-ASR-1.7B and Qwen3-ForcedAligner-0.6B.
+Host UTC date: 2026-12-17
+Control changes: none. New version: holt.patch. Added regression tests: tests.patch.
+Command: python3 -B -m unittest voice.test_talk voice.test_speed voice.test_turns S2S_pipeline.experiment.test_playback
+Ran 63 tests in 0.874s
+
+OK
+voice.talk 6529c951459b67d220df6e8d8f1c03ff1389ecef37950df3db1a5fabaf4f3c95
+voice.engine 89ef819e983baa3cfadf38b641a5ac772fc08fe99cc4c7980f75f250e0fc7e46
+basevoice.talk 16a98fe2597a8a7324bfb5c23cb9fe028c0c50b2fa1d94230f501385b496fcac
+basevoice.engine 920990926599e19c4efd986d299114739707641841e4cbfa679f96cc120aa36c
+3.10.12 (main, Nov 20 2023, 15:14:05) [GCC 11.4.0]
+1.24.4 12.0
+5e84e26a53483e9532900f947c6281344f26b32c3239158e9f809667c8eeac47  voice/test_talk.py

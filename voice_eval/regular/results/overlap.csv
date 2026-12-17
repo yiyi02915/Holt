@@ -1,0 +1,5 @@
+﻿system,subset,continues,stopped,answered,stop_return,ask_return,returned,ordered,stop_med
+holt,shared_overlap,12/13,13/13,14/14,10/13,14/14,24/27,16/27,480
+mini,shared_overlap,10/13,1/13,14/14,9/13,9/14,18/27,7/27,1560
+holt,shared_overlap_and_reaction,0/0,1/1,14/14,1/1,14/14,15/15,10/15,480
+mini,shared_overlap_and_reaction,0/0,1/1,14/14,0/1,9/14,9/15,4/15,1560

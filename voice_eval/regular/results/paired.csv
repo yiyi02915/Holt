@@ -1,0 +1,4 @@
+﻿metric,n,holt_only,mini_only,both,neither,delta,ci025,ci975
+return_task,32,10,3,17,2,0.21875,0.0,0.4375
+covered_all,32,13,3,6,10,0.3125,0.0625,0.5625
+handled_then_resumed,32,18,0,9,5,0.5625,0.375,0.75

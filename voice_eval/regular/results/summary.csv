@@ -1,0 +1,4 @@
+﻿system,n,overlap,bc_cont,passed_stop,answered,stop_return,ask_return,returned,ordered,handled_then_resumed,skipped,repeated,stop_gap_ms,clock,playback
+holt,48,47,15/16,15/16,16/16,11/16,16/16,27/32,19/32,27/32,24/112,0/16,480,31/31,31/31
+mini,48,41,10/16,1/16,16/16,10/16,10/16,20/32,9/32,9/32,45/81,25/47,1560,0/0,0/0
+early,16,16,0/0,0/0,13/16,0/0,3/16,3/16,2/16,3/16,45/55,0/9,,15/16,16/16

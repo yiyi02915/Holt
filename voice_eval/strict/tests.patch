@@ -1,0 +1,60 @@
+diff --git a/voice/test_talk.py b/voice/test_talk.py
+index 57931a5..6e8e6c1 100644
+--- a/voice/test_talk.py
++++ b/voice/test_talk.py
+@@ -3,7 +3,7 @@ import asyncio
+ import unittest
+ from unittest.mock import patch
+ from .talk import TalkSession, Conversation, intent, sentences
+-from .engine import Phase, ASR_CONTEXT
++from .engine import Phase, ASR_CONTEXT, now
+ from .monitor import Monitor, Call
+ 
+ async def fake(self,text,seed,cache):
+@@ -32,6 +32,45 @@ class TestHolt(unittest.IsolatedAsyncioTestCase):
+         with patch("voice.talk.one",return_value={'text':'山上有座小屋。屋里住着一位画家。他养了一只猫。'}):
+             await self.play("用三句话讲一个故事")
+ 
++    async def start_aside(self):
++        await self.ask()
++        await self.s.ack(1,250)
++        await self.play('你是谁？')
++        await self.s.ack(2,240)
++        self.assertEqual(len(self.s.coach.stack),1)
++
++    async def test_resume_during_aside_returns_to_parent(self):
++        await self.start_aside()
++        await self.s.onset(2,240)
++        await self.s.answer('继续往下说。',{'input':'audio','origin':now()})
++        await self.s.task
++        self.assertEqual([u.text for u in self.s.a.units],['屋里住着一位画家。','他养了一只猫。'])
++        self.assertFalse(self.s.coach.stack)
++        self.assertIn('你的语音助手',str(self.s.coach.history))
++        self.assertNotIn('陪你聊聊',str(self.s.coach.history))
++        self.assertEqual([e['turn'] for e in self.events if isinstance(e,dict) and e['type']=='stop'],[1,2])
++
++    async def test_explicit_pause_of_aside_keeps_both_checkpoints(self):
++        await self.start_aside()
++        await self.play('暂停')
++        self.assertEqual(len(self.s.coach.stack),2)
++        await self.play('继续')
++        self.assertIn('陪你聊聊',self.s.a.units[0].text)
++        await self.done()
++        await self.play('继续')
++        self.assertEqual(self.s.a.units[0].text,'屋里住着一位画家。')
++
++    async def test_aside_homophone_needs_confirmation_and_no_financial_context(self):
++        await self.start_aside()
++        await self.s.onset(2,240)
++        for topic,second,want in [('你是谁','继续。','继续。'),('你是谁','积蓄。','积蓄。'),
++                                  ('谈谈工资','继续。','积蓄。')]:
++            self.s.coach.origin=topic
++            with patch('voice.engine.one',return_value={'text':'积蓄。','compute_ms':7}), patch(
++                    'voice.talk.one',return_value={'text':second,'compute_ms':8}):
++                result=await self.s.decode(bytes(17000))
++            self.assertEqual(result['text'],want)
++
+     async def test_stop_does_not_forget_or_commit_unsaid(self):
+         await self.ask()
+         await self.s.ack(1,275)
+

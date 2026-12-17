@@ -1,3 +1,5 @@
+This protocol covers the earlier frozen replay. See the [current voice experiment](../voice_eval/README.md) for the two-interruption study.
+
 # How the Holt study was scored
 
 Can an assistant resume an interrupted plan more accurately by keeping the unfinished reply? When does counting audio samples help more than estimating speech duration?

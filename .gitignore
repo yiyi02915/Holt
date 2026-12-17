@@ -29,3 +29,15 @@ frames/
 .DS_Store
 .vscode/
 .idea/
+# Only the synthetic evaluation inputs and the 48 aligned test pairs.
+!voice_eval/strict/inputs/*.wav
+!voice_eval/regular/inputs/*.wav
+!voice_eval/strict/old/*_ask.mic.wav
+!voice_eval/strict/old/*_ask.out.wav
+!voice_eval/strict/mid/*_ask.mic.wav
+!voice_eval/strict/mid/*_ask.out.wav
+!voice_eval/strict/after/*_ask.mic.wav
+!voice_eval/strict/after/*_ask.out.wav
+
+# Rendered project demo
+!demo/Holt_Demo.mp4

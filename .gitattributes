@@ -4,3 +4,10 @@
 *.json -text
 *.sha256 -text
 experiments/SHA256SUMS.txt -text
+# Keep the archived evidence byte-identical to the SHA-256 manifests.
+voice_eval/strict/** -text
+voice_eval/regular/** -text
+
+# Binary video and UTF-8 subtitles
+demo/*.mp4 -text
+demo/*.srt -text

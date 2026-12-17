@@ -1,0 +1,9 @@
+﻿subset,n,metric,old,mid,gain,loss,tie
+all,16,lex_valid_return,1,15,14,0,2
+all,16,verified_progress,1,16,15,0,1
+all,16,direct_new,0,16,16,0,0
+all,16,verified_ordered,1,13,12,0,4
+both_resume,12,lex_valid_return,0,11,11,0,1
+both_resume,12,verified_progress,0,12,12,0,0
+both_resume,12,direct_new,0,12,12,0,0
+both_resume,12,verified_ordered,0,9,9,0,3

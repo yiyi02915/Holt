@@ -1,6 +1,6 @@
 # Live conversation setup
 
-The paper can be reproduced on CPU with the [offline instructions](../README.md#reproduce-the-results). This page is for running a new conversation on a Linux GPU host. It describes the environments used for the demo. It does not guarantee byte-identical new generations.
+The paper can be reproduced on CPU with the [offline instructions](../voice_eval/README.md). This page is for running a new conversation on a Linux GPU host. It describes the environments used for the demo. It does not guarantee byte-identical new generations.
 
 ## 1. Prepare the browser service
 
@@ -38,7 +38,7 @@ models/
 └── CosyVoice-300M-SFT/
 ```
 
-From the model root run `sha256sum -c /path/to/Holt/docs/models.sha256` to compare configurations. The original ModelScope cache labels were `master` with CreatedAt values 1769775377 (ASR), 1776959180 (LLM) and 1765941061 (TTS). These labels are mutable. The [configuration digests](models.sha256) and [worker metadata](../replay/data/models.json) provide more specific checks. They do not verify all model weight shards.
+From the model root run `sha256sum -c /path/to/Holt/docs/models.sha256` to compare configurations. The original ModelScope cache labels were `master` with CreatedAt values 1769775377 (ASR), 1776959180 (LLM) and 1765941061 (TTS). These labels are mutable. The [configuration digests](models.sha256) and [worker metadata](../replay/data/models.json) provide more specific checks. For the live test, [the additional checkpoint manifest](checkpoints.sha256) includes the ASR, generation, synthesis and independent transcription weights present on the project host on 2026-12-17. The digests were collected after the runs. In a combined model root use `sha256sum -c /path/to/Holt/docs/checkpoints.sha256`. For the separate MiniCPM-o comparison see [the archived file revisions](../voice_eval/regular/manifest.json).
 
 ## 3. Start the service
 

@@ -1,20 +1,49 @@
 # Holt · Full-duplex Mandarin voice avatar
 
-**CSC6052 · Final project C8**　[中文复现指南](README.zh-CN.md) · [Evaluation protocol](experiments/protocol.md) · [Data release](https://github.com/yiyi02915/Holt/releases/tag/v1.0.0) · [Live demo setup](docs/live.md)
+**CSC6052 · Final project C8**　[中文](README.zh-CN.md) · [Speech experiments](voice_eval/README.md) · [Test scripts and expected outcomes](voice_eval/instructions.csv) · [Live setup](docs/live.md)
+
+**When a listener interrupts a side answer with “go on”, can Holt return to the original task?** A new requested term occurred in 15/16 revised sessions and 1/16 earlier sessions. Both versions stopped twice in all 16 pairs.
+
+[![Holt demonstration](demo/cover.jpg)](https://github.com/yiyi02915/Holt/releases/download/v2.0.0/Holt_Demo.mp4)
+
+[Download demo · 02:37](https://github.com/yiyi02915/Holt/releases/download/v2.0.0/Holt_Demo.mp4) · [Scenes and expected behavior](demo/) · [Bilingual subtitles](demo/Holt_Demo.srt) · [Release v2.0.0](https://github.com/yiyi02915/Holt/releases/tag/v2.0.0)
 
 Holt keeps speaking through brief listener acknowledgments such as “嗯” and “对”. When the listener takes the floor, Holt can pause, answer a side question and resume from the first unfinished sentence. The browser reports how many audio samples it played. The controller uses that position to separate the completed prefix from the remaining reply.
 
-**Main finding.** Playback memory completed 51 of 80 scripted tasks. Stopping and discarding the interrupted reply completed 13. A duration timer also completed 51 on the original audio. Its boundary accuracy fell to 60/64 when the timer advanced an extra 1.4 seconds, while the playback counter retained 64/64.
+## A second interruption during a side answer
 
-## Reproduce the results
+Holt saves the original task while answering a side question. If the user says “go on” during that answer, the revised policy drops the rest of the aside and resumes the original plan. An explicit pause can still save the aside.
 
-### 1. Check the paper from saved outputs
+Both versions stopped twice on all 16 matched topics. An independent transcript of played audio contained a new requested term in **1/16** earlier sessions and **15/16** revised sessions. The revision mentioned all four items in order in **13/16**. A separate control waited for completion and passed 15/16 on literal progress with **zero** second interruptions. These are regression checks with one synthetic voice on familiar topics.
+
+See [speech evidence and protocols](voice_eval/README.md). From the root of this revision, use Python 3.10+ and run the following commands. The first installs NumPy. The second checks the new recordings and the earlier system comparison.
+
+```bash
+git clone --depth 1 --branch v2.0.0 https://github.com/yiyi02915/Holt.git
+cd Holt
+python -m pip install -r voice_eval/requirements.txt
+python -X utf8 -B voice_eval/verify.py
+```
+
+No GPU is needed to check the reported results. Each of 16 topics has three sessions. Each interruption requires at least one 20 ms frame of simultaneous speech and an ordered stop. The second interruption must precede completion of the aside. Median cue onset to a hold in the revised condition was 840 ms, maximum 1,740 ms. See the [main table](voice_eval/strict/results/summary.csv), [paired counts](voice_eval/strict/results/matched.csv) and [new session guide](voice_eval/README.md#run-new-sessions). Keep using this checkout for the earlier experiments below.
+
+## Latency in the current study
+
+The verifier checks [144 logged turns](voice_eval/latency_turns.csv) and [per-condition medians](voice_eval/latency_medians.csv). In the revised mid-answer group, median time from the end of user speech to the first voiced output of the new reply was 3,520 ms on the initial request, 3,060 ms on the aside and 440 ms on the continuation. The first audio unit was cached on 15/16 continuations. This measures software playback. The [checkpoint hashes](docs/checkpoints.sha256) cover generation, speech and independent scoring models.
+
+## Original controlled replay
+
+The original release fixes the initial reply and cut positions. The two cuts in its double scenario affect the main plan. The second occurs during the restarted plan. This setup tests a different question from a live interruption during a side answer.
+
+**Replay result.** Playback memory completed 51 of 80 scripted tasks. Stopping and discarding the interrupted reply completed 13. A duration timer also completed 51 on the original audio. Its boundary accuracy fell to 60/64 when the timer advanced an extra 1.4 seconds, while the playback counter retained 64/64.
+
+## Reproduce the original controller comparison
+
+### 1. Check the frozen replay from saved outputs
 
 Use Python 3.10 or later on Linux, macOS or Windows. Git and the Python standard library suffice. No GPU, microphone, API key or model download is required.
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/yiyi02915/Holt.git
-cd Holt
 python experiments/verify.py
 ```
 
@@ -54,7 +83,7 @@ For an offline machine, install dependencies and copy both [original](https://gi
 | What changes with playback timing? | [Original](replay/runs/clock.csv) and [resynthesized](replay/regenerated/runs/clock.csv) boundaries | [Controller](replay/native.py) and [scorer](replay/score.py) |
 | How did the command and speech updates behave? | [Commands](experiments/commands.csv), [loopback sessions](experiments/sessions.csv), [browser events](experiments/browser.csv) | [Before and after](replay/comparison.csv) and [five interaction examples](experiments/demo.md) |
 
-The reported test set has 60 outing plans and 20 transfer plans. IDs 000–019 are for development only. Each of 16 test topics has five scenarios, including an uninterrupted case. The 64 interrupted scripts include 16 with two cuts. The full replay also runs the development split and a reference-command control. Its record count is **100 scripts × 6 policies × 2 waveforms**. The two recordings share one text generation.
+The reported test set has 60 outing plans and 20 transfer plans. IDs 000–019 are for development only. Each of 16 test topics has five scenarios, including an uninterrupted case. The 64 interrupted scripts include 16 with two planned cuts to the main response. The full replay also runs the development split and a reference-command control. Its record count is **100 scripts × 6 policies × 2 waveforms**. The two recordings share one text generation.
 
 | Policy on original speech | Task /80 | Stop /64 | Recall /64 | Resume /64 | Joint /80 |
 |---|---:|---:|---:|---:|---:|
@@ -86,12 +115,12 @@ The original generation and live service used Ubuntu 22.04.4 and an NVIDIA H100 
 | Conversation | [Qwen3.5-27B](https://huggingface.co/Qwen/Qwen3.5-27B) | vLLM 0.25.1, PyTorch 2.11.0, bfloat16 |
 | Synthesis | [CosyVoice-300M-SFT](https://huggingface.co/FunAudioLLM/CosyVoice-300M-SFT) | PyTorch 2.3.1 + CUDA 12.1, 22,050 Hz |
 
-See [live setup and version details](docs/live.md) for sampling settings, model acquisition and service tests. [Recorded worker metadata](replay/data/models.json) and configuration hashes identify the tested setup. Individual weight shards were not hashed.
+See [live setup and version details](docs/live.md) for sampling settings, model acquisition and service tests. [Recorded worker metadata](replay/data/models.json) and configuration hashes identify the tested setup. For the current deployment see [model file digests](docs/checkpoints.sha256).
 
 ## Live application and provenance
 
 - [voice/](voice/) contains the conversational service, browser, microphone processing, streaming workers and interaction tests. [The playback ledger](S2S_pipeline/experiment/playback.py) tracks completed sentences and pending speech.
 - [replay/](replay/) freezes the version used for the reported comparison. This keeps historical results reproducible as the [live controller](voice/talk.py) changes.
-- [experiments/](experiments/) contains the independent paper verifier. The downloadable data include synthetic speech and scripted records only. Model weights, personal microphone recordings and third-party avatar frames are excluded.
+- [experiments/](experiments/) contains the independent verifier for the original replay. The downloadable data include synthetic speech and scripted records only. Model weights, personal microphone recordings and standalone third-party avatar assets are excluded.
 
 Holt builds on the [course S2S pipeline at f652e37](https://github.com/hlt-cuhksz/S2S_pipeline/tree/f652e373ad55d1a36ac510b769841eb7070cfd60). See [attribution and data notes](THIRD_PARTY_NOTICES.md) for component sources and the scope of the release.

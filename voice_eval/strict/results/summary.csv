@@ -1,0 +1,4 @@
+﻿group,n,first_interruption,second_interruption,after_completion,eligible,new_topic_item,verified_progress,direct_new,answered_direct_new,literal_verified,answer_before_go,answer_and_progress,ordered,verified_ordered,mentioned_new,remaining,both_talk_ms_median,hold_ms_median,post_gap_ms_median,finished,errors
+old,16,16,16,0,16,1,1,0,0,1,16,1,1,1,3,41,440.0,860.0,2340,16,0
+mid,16,16,16,0,16,16,16,16,16,15,16,16,13,13,37,40,460.0,840.0,2090.0,16,0
+after,16,16,0,16,16,16,16,16,16,15,16,16,13,13,38,41,0.0,,460.0,16,0

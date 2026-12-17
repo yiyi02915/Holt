@@ -73,12 +73,14 @@ class Session:
                 self.commit()
                 await self.event("complete",**self.memory())
 
-    async def cut(self,forget=False):
+    async def cut(self,forget=False,*,on_interrupt=None):
         turn=self.a.turn
         if self.a.phase!=Phase.HOLD:return
         self.a.decide(turn,'pause')
         self.commit()
-        self.coach.interrupted()
+        # Commit audible sentences first. A command can close an aside
+        # without making its unfinished tail the next resume target.
+        (on_interrupt or self.coach.interrupted)()
         if forget:
             self.coach.clear()
             self.archive=None
