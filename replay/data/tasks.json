@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "000",
+    "split": "dev",
+    "topic": "雨天散步",
+    "anchors": [
+      "雨伞",
+      "河边",
+      "热茶",
+      "回家"
+    ],
+    "prompt": "帮我安排一下雨天散步，依次提到雨伞、河边、热茶、回家。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "001",
+    "split": "dev",
+    "topic": "雨天散步",
+    "anchors": [
+      "雨伞",
+      "河边",
+      "热茶",
+      "回家"
+    ],
+    "prompt": "关于雨天散步，我想依次听你讲讲雨伞、河边、热茶、回家。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "002",
+    "split": "dev",
+    "topic": "雨天散步",
+    "anchors": [
+      "雨伞",
+      "河边",
+      "热茶",
+      "回家"
+    ],
+    "prompt": "我在计划雨天散步。请按雨伞、河边、热茶、回家这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "003",
+    "split": "dev",
+    "topic": "雨天散步",
+    "anchors": [
+      "雨伞",
+      "河边",
+      "热茶",
+      "回家"
+    ],
+    "prompt": "雨天散步怎么安排好？按照雨伞、河边、热茶、回家的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "004",
+    "split": "dev",
+    "topic": "雨天散步",
+    "anchors": [
+      "雨伞",
+      "河边",
+      "热茶",
+      "回家"
+    ],
+    "prompt": "和我说说雨天散步吧。按顺序把雨伞、河边、热茶、回家各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "005",
+    "split": "dev",
+    "topic": "公园半日游",
+    "anchors": [
+      "公园",
+      "草地",
+      "风筝",
+      "长椅"
+    ],
+    "prompt": "帮我安排一下公园半日游，依次提到公园、草地、风筝、长椅。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "006",
+    "split": "dev",
+    "topic": "公园半日游",
+    "anchors": [
+      "公园",
+      "草地",
+      "风筝",
+      "长椅"
+    ],
+    "prompt": "关于公园半日游，我想依次听你讲讲公园、草地、风筝、长椅。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "007",
+    "split": "dev",
+    "topic": "公园半日游",
+    "anchors": [
+      "公园",
+      "草地",
+      "风筝",
+      "长椅"
+    ],
+    "prompt": "我在计划公园半日游。请按公园、草地、风筝、长椅这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "008",
+    "split": "dev",
+    "topic": "公园半日游",
+    "anchors": [
+      "公园",
+      "草地",
+      "风筝",
+      "长椅"
+    ],
+    "prompt": "公园半日游怎么安排好？按照公园、草地、风筝、长椅的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "009",
+    "split": "dev",
+    "topic": "公园半日游",
+    "anchors": [
+      "公园",
+      "草地",
+      "风筝",
+      "长椅"
+    ],
+    "prompt": "和我说说公园半日游吧。按顺序把公园、草地、风筝、长椅各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "010",
+    "split": "dev",
+    "topic": "周六慢跑",
+    "anchors": [
+      "热身",
+      "跑步",
+      "拉伸",
+      "补水"
+    ],
+    "prompt": "帮我安排一下周六慢跑，依次提到热身、跑步、拉伸、补水。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "011",
+    "split": "dev",
+    "topic": "周六慢跑",
+    "anchors": [
+      "热身",
+      "跑步",
+      "拉伸",
+      "补水"
+    ],
+    "prompt": "关于周六慢跑，我想依次听你讲讲热身、跑步、拉伸、补水。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "012",
+    "split": "dev",
+    "topic": "周六慢跑",
+    "anchors": [
+      "热身",
+      "跑步",
+      "拉伸",
+      "补水"
+    ],
+    "prompt": "我在计划周六慢跑。请按热身、跑步、拉伸、补水这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "013",
+    "split": "dev",
+    "topic": "周六慢跑",
+    "anchors": [
+      "热身",
+      "跑步",
+      "拉伸",
+      "补水"
+    ],
+    "prompt": "周六慢跑怎么安排好？按照热身、跑步、拉伸、补水的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "014",
+    "split": "dev",
+    "topic": "周六慢跑",
+    "anchors": [
+      "热身",
+      "跑步",
+      "拉伸",
+      "补水"
+    ],
+    "prompt": "和我说说周六慢跑吧。按顺序把热身、跑步、拉伸、补水各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "015",
+    "split": "dev",
+    "topic": "书店放松",
+    "anchors": [
+      "书店",
+      "小说",
+      "明信片",
+      "结账"
+    ],
+    "prompt": "帮我安排一下书店放松，依次提到书店、小说、明信片、结账。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "016",
+    "split": "dev",
+    "topic": "书店放松",
+    "anchors": [
+      "书店",
+      "小说",
+      "明信片",
+      "结账"
+    ],
+    "prompt": "关于书店放松，我想依次听你讲讲书店、小说、明信片、结账。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "017",
+    "split": "dev",
+    "topic": "书店放松",
+    "anchors": [
+      "书店",
+      "小说",
+      "明信片",
+      "结账"
+    ],
+    "prompt": "我在计划书店放松。请按书店、小说、明信片、结账这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "018",
+    "split": "dev",
+    "topic": "书店放松",
+    "anchors": [
+      "书店",
+      "小说",
+      "明信片",
+      "结账"
+    ],
+    "prompt": "书店放松怎么安排好？按照书店、小说、明信片、结账的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "019",
+    "split": "dev",
+    "topic": "书店放松",
+    "anchors": [
+      "书店",
+      "小说",
+      "明信片",
+      "结账"
+    ],
+    "prompt": "和我说说书店放松吧。按顺序把书店、小说、明信片、结账各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "020",
+    "split": "main",
+    "topic": "周末海边",
+    "anchors": [
+      "沙滩",
+      "贝壳",
+      "日落",
+      "夜市"
+    ],
+    "prompt": "帮我安排一下周末海边，依次提到沙滩、贝壳、日落、夜市。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "021",
+    "split": "main",
+    "topic": "周末海边",
+    "anchors": [
+      "沙滩",
+      "贝壳",
+      "日落",
+      "夜市"
+    ],
+    "prompt": "关于周末海边，我想依次听你讲讲沙滩、贝壳、日落、夜市。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "022",
+    "split": "main",
+    "topic": "周末海边",
+    "anchors": [
+      "沙滩",
+      "贝壳",
+      "日落",
+      "夜市"
+    ],
+    "prompt": "我在计划周末海边。请按沙滩、贝壳、日落、夜市这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "023",
+    "split": "main",
+    "topic": "周末海边",
+    "anchors": [
+      "沙滩",
+      "贝壳",
+      "日落",
+      "夜市"
+    ],
+    "prompt": "周末海边怎么安排好？按照沙滩、贝壳、日落、夜市的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "024",
+    "split": "main",
+    "topic": "周末海边",
+    "anchors": [
+      "沙滩",
+      "贝壳",
+      "日落",
+      "夜市"
+    ],
+    "prompt": "和我说说周末海边吧。按顺序把沙滩、贝壳、日落、夜市各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "025",
+    "split": "main",
+    "topic": "城市漫步",
+    "anchors": [
+      "老街",
+      "广场",
+      "钟楼",
+      "河畔"
+    ],
+    "prompt": "帮我安排一下城市漫步，依次提到老街、广场、钟楼、河畔。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "026",
+    "split": "main",
+    "topic": "城市漫步",
+    "anchors": [
+      "老街",
+      "广场",
+      "钟楼",
+      "河畔"
+    ],
+    "prompt": "关于城市漫步，我想依次听你讲讲老街、广场、钟楼、河畔。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "027",
+    "split": "main",
+    "topic": "城市漫步",
+    "anchors": [
+      "老街",
+      "广场",
+      "钟楼",
+      "河畔"
+    ],
+    "prompt": "我在计划城市漫步。请按老街、广场、钟楼、河畔这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "028",
+    "split": "main",
+    "topic": "城市漫步",
+    "anchors": [
+      "老街",
+      "广场",
+      "钟楼",
+      "河畔"
+    ],
+    "prompt": "城市漫步怎么安排好？按照老街、广场、钟楼、河畔的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "029",
+    "split": "main",
+    "topic": "城市漫步",
+    "anchors": [
+      "老街",
+      "广场",
+      "钟楼",
+      "河畔"
+    ],
+    "prompt": "和我说说城市漫步吧。按顺序把老街、广场、钟楼、河畔各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "030",
+    "split": "main",
+    "topic": "亲子出游",
+    "anchors": [
+      "动物园",
+      "熊猫",
+      "长颈鹿",
+      "合影"
+    ],
+    "prompt": "帮我安排一下亲子出游，依次提到动物园、熊猫、长颈鹿、合影。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "031",
+    "split": "main",
+    "topic": "亲子出游",
+    "anchors": [
+      "动物园",
+      "熊猫",
+      "长颈鹿",
+      "合影"
+    ],
+    "prompt": "关于亲子出游，我想依次听你讲讲动物园、熊猫、长颈鹿、合影。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "032",
+    "split": "main",
+    "topic": "亲子出游",
+    "anchors": [
+      "动物园",
+      "熊猫",
+      "长颈鹿",
+      "合影"
+    ],
+    "prompt": "我在计划亲子出游。请按动物园、熊猫、长颈鹿、合影这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "033",
+    "split": "main",
+    "topic": "亲子出游",
+    "anchors": [
+      "动物园",
+      "熊猫",
+      "长颈鹿",
+      "合影"
+    ],
+    "prompt": "亲子出游怎么安排好？按照动物园、熊猫、长颈鹿、合影的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "034",
+    "split": "main",
+    "topic": "亲子出游",
+    "anchors": [
+      "动物园",
+      "熊猫",
+      "长颈鹿",
+      "合影"
+    ],
+    "prompt": "和我说说亲子出游吧。按顺序把动物园、熊猫、长颈鹿、合影各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "035",
+    "split": "main",
+    "topic": "骑车郊游",
+    "anchors": [
+      "头盔",
+      "湖边",
+      "草坪",
+      "骑车"
+    ],
+    "prompt": "帮我安排一下骑车郊游，依次提到头盔、湖边、草坪、骑车。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "036",
+    "split": "main",
+    "topic": "骑车郊游",
+    "anchors": [
+      "头盔",
+      "湖边",
+      "草坪",
+      "骑车"
+    ],
+    "prompt": "关于骑车郊游，我想依次听你讲讲头盔、湖边、草坪、骑车。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "037",
+    "split": "main",
+    "topic": "骑车郊游",
+    "anchors": [
+      "头盔",
+      "湖边",
+      "草坪",
+      "骑车"
+    ],
+    "prompt": "我在计划骑车郊游。请按头盔、湖边、草坪、骑车这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "038",
+    "split": "main",
+    "topic": "骑车郊游",
+    "anchors": [
+      "头盔",
+      "湖边",
+      "草坪",
+      "骑车"
+    ],
+    "prompt": "骑车郊游怎么安排好？按照头盔、湖边、草坪、骑车的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "039",
+    "split": "main",
+    "topic": "骑车郊游",
+    "anchors": [
+      "头盔",
+      "湖边",
+      "草坪",
+      "骑车"
+    ],
+    "prompt": "和我说说骑车郊游吧。按顺序把头盔、湖边、草坪、骑车各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "040",
+    "split": "main",
+    "topic": "山间徒步",
+    "anchors": [
+      "山脚",
+      "石阶",
+      "山顶",
+      "下山"
+    ],
+    "prompt": "帮我安排一下山间徒步，依次提到山脚、石阶、山顶、下山。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "041",
+    "split": "main",
+    "topic": "山间徒步",
+    "anchors": [
+      "山脚",
+      "石阶",
+      "山顶",
+      "下山"
+    ],
+    "prompt": "关于山间徒步，我想依次听你讲讲山脚、石阶、山顶、下山。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "042",
+    "split": "main",
+    "topic": "山间徒步",
+    "anchors": [
+      "山脚",
+      "石阶",
+      "山顶",
+      "下山"
+    ],
+    "prompt": "我在计划山间徒步。请按山脚、石阶、山顶、下山这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "043",
+    "split": "main",
+    "topic": "山间徒步",
+    "anchors": [
+      "山脚",
+      "石阶",
+      "山顶",
+      "下山"
+    ],
+    "prompt": "山间徒步怎么安排好？按照山脚、石阶、山顶、下山的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "044",
+    "split": "main",
+    "topic": "山间徒步",
+    "anchors": [
+      "山脚",
+      "石阶",
+      "山顶",
+      "下山"
+    ],
+    "prompt": "和我说说山间徒步吧。按顺序把山脚、石阶、山顶、下山各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "045",
+    "split": "main",
+    "topic": "美术馆游览",
+    "anchors": [
+      "门票",
+      "油画",
+      "雕塑",
+      "纪念品"
+    ],
+    "prompt": "帮我安排一下美术馆游览，依次提到门票、油画、雕塑、纪念品。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "046",
+    "split": "main",
+    "topic": "美术馆游览",
+    "anchors": [
+      "门票",
+      "油画",
+      "雕塑",
+      "纪念品"
+    ],
+    "prompt": "关于美术馆游览，我想依次听你讲讲门票、油画、雕塑、纪念品。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "047",
+    "split": "main",
+    "topic": "美术馆游览",
+    "anchors": [
+      "门票",
+      "油画",
+      "雕塑",
+      "纪念品"
+    ],
+    "prompt": "我在计划美术馆游览。请按门票、油画、雕塑、纪念品这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "048",
+    "split": "main",
+    "topic": "美术馆游览",
+    "anchors": [
+      "门票",
+      "油画",
+      "雕塑",
+      "纪念品"
+    ],
+    "prompt": "美术馆游览怎么安排好？按照门票、油画、雕塑、纪念品的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "049",
+    "split": "main",
+    "topic": "美术馆游览",
+    "anchors": [
+      "门票",
+      "油画",
+      "雕塑",
+      "纪念品"
+    ],
+    "prompt": "和我说说美术馆游览吧。按顺序把门票、油画、雕塑、纪念品各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "050",
+    "split": "main",
+    "topic": "周日逛街",
+    "anchors": [
+      "花店",
+      "面包店",
+      "便利店",
+      "地铁"
+    ],
+    "prompt": "帮我安排一下周日逛街，依次提到花店、面包店、便利店、地铁。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "051",
+    "split": "main",
+    "topic": "周日逛街",
+    "anchors": [
+      "花店",
+      "面包店",
+      "便利店",
+      "地铁"
+    ],
+    "prompt": "关于周日逛街，我想依次听你讲讲花店、面包店、便利店、地铁。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "052",
+    "split": "main",
+    "topic": "周日逛街",
+    "anchors": [
+      "花店",
+      "面包店",
+      "便利店",
+      "地铁"
+    ],
+    "prompt": "我在计划周日逛街。请按花店、面包店、便利店、地铁这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "053",
+    "split": "main",
+    "topic": "周日逛街",
+    "anchors": [
+      "花店",
+      "面包店",
+      "便利店",
+      "地铁"
+    ],
+    "prompt": "周日逛街怎么安排好？按照花店、面包店、便利店、地铁的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "054",
+    "split": "main",
+    "topic": "周日逛街",
+    "anchors": [
+      "花店",
+      "面包店",
+      "便利店",
+      "地铁"
+    ],
+    "prompt": "和我说说周日逛街吧。按顺序把花店、面包店、便利店、地铁各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "055",
+    "split": "main",
+    "topic": "乡村短途游",
+    "anchors": [
+      "果园",
+      "草莓",
+      "农场",
+      "小溪"
+    ],
+    "prompt": "帮我安排一下乡村短途游，依次提到果园、草莓、农场、小溪。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "056",
+    "split": "main",
+    "topic": "乡村短途游",
+    "anchors": [
+      "果园",
+      "草莓",
+      "农场",
+      "小溪"
+    ],
+    "prompt": "关于乡村短途游，我想依次听你讲讲果园、草莓、农场、小溪。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "057",
+    "split": "main",
+    "topic": "乡村短途游",
+    "anchors": [
+      "果园",
+      "草莓",
+      "农场",
+      "小溪"
+    ],
+    "prompt": "我在计划乡村短途游。请按果园、草莓、农场、小溪这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "058",
+    "split": "main",
+    "topic": "乡村短途游",
+    "anchors": [
+      "果园",
+      "草莓",
+      "农场",
+      "小溪"
+    ],
+    "prompt": "乡村短途游怎么安排好？按照果园、草莓、农场、小溪的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "059",
+    "split": "main",
+    "topic": "乡村短途游",
+    "anchors": [
+      "果园",
+      "草莓",
+      "农场",
+      "小溪"
+    ],
+    "prompt": "和我说说乡村短途游吧。按顺序把果园、草莓、农场、小溪各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "060",
+    "split": "main",
+    "topic": "周末约会",
+    "anchors": [
+      "早茶",
+      "电影",
+      "甜品",
+      "散步"
+    ],
+    "prompt": "帮我安排一下周末约会，依次提到早茶、电影、甜品、散步。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "061",
+    "split": "main",
+    "topic": "周末约会",
+    "anchors": [
+      "早茶",
+      "电影",
+      "甜品",
+      "散步"
+    ],
+    "prompt": "关于周末约会，我想依次听你讲讲早茶、电影、甜品、散步。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "062",
+    "split": "main",
+    "topic": "周末约会",
+    "anchors": [
+      "早茶",
+      "电影",
+      "甜品",
+      "散步"
+    ],
+    "prompt": "我在计划周末约会。请按早茶、电影、甜品、散步这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "063",
+    "split": "main",
+    "topic": "周末约会",
+    "anchors": [
+      "早茶",
+      "电影",
+      "甜品",
+      "散步"
+    ],
+    "prompt": "周末约会怎么安排好？按照早茶、电影、甜品、散步的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "064",
+    "split": "main",
+    "topic": "周末约会",
+    "anchors": [
+      "早茶",
+      "电影",
+      "甜品",
+      "散步"
+    ],
+    "prompt": "和我说说周末约会吧。按顺序把早茶、电影、甜品、散步各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "065",
+    "split": "main",
+    "topic": "植物园观赏",
+    "anchors": [
+      "温室",
+      "兰花",
+      "竹林",
+      "喷泉"
+    ],
+    "prompt": "帮我安排一下植物园观赏，依次提到温室、兰花、竹林、喷泉。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "066",
+    "split": "main",
+    "topic": "植物园观赏",
+    "anchors": [
+      "温室",
+      "兰花",
+      "竹林",
+      "喷泉"
+    ],
+    "prompt": "关于植物园观赏，我想依次听你讲讲温室、兰花、竹林、喷泉。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "067",
+    "split": "main",
+    "topic": "植物园观赏",
+    "anchors": [
+      "温室",
+      "兰花",
+      "竹林",
+      "喷泉"
+    ],
+    "prompt": "我在计划植物园观赏。请按温室、兰花、竹林、喷泉这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "068",
+    "split": "main",
+    "topic": "植物园观赏",
+    "anchors": [
+      "温室",
+      "兰花",
+      "竹林",
+      "喷泉"
+    ],
+    "prompt": "植物园观赏怎么安排好？按照温室、兰花、竹林、喷泉的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "069",
+    "split": "main",
+    "topic": "植物园观赏",
+    "anchors": [
+      "温室",
+      "兰花",
+      "竹林",
+      "喷泉"
+    ],
+    "prompt": "和我说说植物园观赏吧。按顺序把温室、兰花、竹林、喷泉各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "070",
+    "split": "main",
+    "topic": "夜间游览",
+    "anchors": [
+      "灯光",
+      "码头",
+      "游船",
+      "夜景"
+    ],
+    "prompt": "帮我安排一下夜间游览，依次提到灯光、码头、游船、夜景。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "071",
+    "split": "main",
+    "topic": "夜间游览",
+    "anchors": [
+      "灯光",
+      "码头",
+      "游船",
+      "夜景"
+    ],
+    "prompt": "关于夜间游览，我想依次听你讲讲灯光、码头、游船、夜景。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "072",
+    "split": "main",
+    "topic": "夜间游览",
+    "anchors": [
+      "灯光",
+      "码头",
+      "游船",
+      "夜景"
+    ],
+    "prompt": "我在计划夜间游览。请按灯光、码头、游船、夜景这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "073",
+    "split": "main",
+    "topic": "夜间游览",
+    "anchors": [
+      "灯光",
+      "码头",
+      "游船",
+      "夜景"
+    ],
+    "prompt": "夜间游览怎么安排好？按照灯光、码头、游船、夜景的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "074",
+    "split": "main",
+    "topic": "夜间游览",
+    "anchors": [
+      "灯光",
+      "码头",
+      "游船",
+      "夜景"
+    ],
+    "prompt": "和我说说夜间游览吧。按顺序把灯光、码头、游船、夜景各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "075",
+    "split": "main",
+    "topic": "户外野餐",
+    "anchors": [
+      "野餐垫",
+      "三明治",
+      "水果",
+      "垃圾袋"
+    ],
+    "prompt": "帮我安排一下户外野餐，依次提到野餐垫、三明治、水果、垃圾袋。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "076",
+    "split": "main",
+    "topic": "户外野餐",
+    "anchors": [
+      "野餐垫",
+      "三明治",
+      "水果",
+      "垃圾袋"
+    ],
+    "prompt": "关于户外野餐，我想依次听你讲讲野餐垫、三明治、水果、垃圾袋。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "077",
+    "split": "main",
+    "topic": "户外野餐",
+    "anchors": [
+      "野餐垫",
+      "三明治",
+      "水果",
+      "垃圾袋"
+    ],
+    "prompt": "我在计划户外野餐。请按野餐垫、三明治、水果、垃圾袋这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "078",
+    "split": "main",
+    "topic": "户外野餐",
+    "anchors": [
+      "野餐垫",
+      "三明治",
+      "水果",
+      "垃圾袋"
+    ],
+    "prompt": "户外野餐怎么安排好？按照野餐垫、三明治、水果、垃圾袋的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "079",
+    "split": "main",
+    "topic": "户外野餐",
+    "anchors": [
+      "野餐垫",
+      "三明治",
+      "水果",
+      "垃圾袋"
+    ],
+    "prompt": "和我说说户外野餐吧。按顺序把野餐垫、三明治、水果、垃圾袋各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "080",
+    "split": "transfer",
+    "topic": "超市采购",
+    "anchors": [
+      "牛奶",
+      "鸡蛋",
+      "吐司",
+      "黄油"
+    ],
+    "prompt": "帮我安排一下超市采购，依次提到牛奶、鸡蛋、吐司、黄油。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "081",
+    "split": "transfer",
+    "topic": "超市采购",
+    "anchors": [
+      "牛奶",
+      "鸡蛋",
+      "吐司",
+      "黄油"
+    ],
+    "prompt": "关于超市采购，我想依次听你讲讲牛奶、鸡蛋、吐司、黄油。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "082",
+    "split": "transfer",
+    "topic": "超市采购",
+    "anchors": [
+      "牛奶",
+      "鸡蛋",
+      "吐司",
+      "黄油"
+    ],
+    "prompt": "我在计划超市采购。请按牛奶、鸡蛋、吐司、黄油这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "083",
+    "split": "transfer",
+    "topic": "超市采购",
+    "anchors": [
+      "牛奶",
+      "鸡蛋",
+      "吐司",
+      "黄油"
+    ],
+    "prompt": "超市采购怎么安排好？按照牛奶、鸡蛋、吐司、黄油的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "084",
+    "split": "transfer",
+    "topic": "超市采购",
+    "anchors": [
+      "牛奶",
+      "鸡蛋",
+      "吐司",
+      "黄油"
+    ],
+    "prompt": "和我说说超市采购吧。按顺序把牛奶、鸡蛋、吐司、黄油各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "085",
+    "split": "transfer",
+    "topic": "出差打包",
+    "anchors": [
+      "证件",
+      "衬衫",
+      "充电器",
+      "牙刷"
+    ],
+    "prompt": "帮我安排一下出差打包，依次提到证件、衬衫、充电器、牙刷。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "086",
+    "split": "transfer",
+    "topic": "出差打包",
+    "anchors": [
+      "证件",
+      "衬衫",
+      "充电器",
+      "牙刷"
+    ],
+    "prompt": "关于出差打包，我想依次听你讲讲证件、衬衫、充电器、牙刷。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "087",
+    "split": "transfer",
+    "topic": "出差打包",
+    "anchors": [
+      "证件",
+      "衬衫",
+      "充电器",
+      "牙刷"
+    ],
+    "prompt": "我在计划出差打包。请按证件、衬衫、充电器、牙刷这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "088",
+    "split": "transfer",
+    "topic": "出差打包",
+    "anchors": [
+      "证件",
+      "衬衫",
+      "充电器",
+      "牙刷"
+    ],
+    "prompt": "出差打包怎么安排好？按照证件、衬衫、充电器、牙刷的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "089",
+    "split": "transfer",
+    "topic": "出差打包",
+    "anchors": [
+      "证件",
+      "衬衫",
+      "充电器",
+      "牙刷"
+    ],
+    "prompt": "和我说说出差打包吧。按顺序把证件、衬衫、充电器、牙刷各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "090",
+    "split": "transfer",
+    "topic": "煮番茄面",
+    "anchors": [
+      "番茄",
+      "热油",
+      "清水",
+      "面条"
+    ],
+    "prompt": "帮我安排一下煮番茄面，依次提到番茄、热油、清水、面条。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  },
+  {
+    "id": "091",
+    "split": "transfer",
+    "topic": "煮番茄面",
+    "anchors": [
+      "番茄",
+      "热油",
+      "清水",
+      "面条"
+    ],
+    "prompt": "关于煮番茄面，我想依次听你讲讲番茄、热油、清水、面条。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "092",
+    "split": "transfer",
+    "topic": "煮番茄面",
+    "anchors": [
+      "番茄",
+      "热油",
+      "清水",
+      "面条"
+    ],
+    "prompt": "我在计划煮番茄面。请按番茄、热油、清水、面条这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "093",
+    "split": "transfer",
+    "topic": "煮番茄面",
+    "anchors": [
+      "番茄",
+      "热油",
+      "清水",
+      "面条"
+    ],
+    "prompt": "煮番茄面怎么安排好？按照番茄、热油、清水、面条的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "094",
+    "split": "transfer",
+    "topic": "煮番茄面",
+    "anchors": [
+      "番茄",
+      "热油",
+      "清水",
+      "面条"
+    ],
+    "prompt": "和我说说煮番茄面吧。按顺序把番茄、热油、清水、面条各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "095",
+    "split": "transfer",
+    "topic": "整理书桌",
+    "anchors": [
+      "文件",
+      "书本",
+      "电线",
+      "桌面"
+    ],
+    "prompt": "帮我安排一下整理书桌，依次提到文件、书本、电线、桌面。每项说一句短话，一共四句。",
+    "commands": [
+      "停一下。",
+      "你刚才说到哪里了？",
+      "继续往下说。"
+    ],
+    "scenario": "double",
+    "target": 2,
+    "fraction": 0.46,
+    "aside": "",
+    "secondary": true
+  },
+  {
+    "id": "096",
+    "split": "transfer",
+    "topic": "整理书桌",
+    "anchors": [
+      "文件",
+      "书本",
+      "电线",
+      "桌面"
+    ],
+    "prompt": "关于整理书桌，我想依次听你讲讲文件、书本、电线、桌面。分四句话，每句讲一项。",
+    "commands": [
+      "暂停。",
+      "你刚才说了什么？",
+      "接着说吧。"
+    ],
+    "scenario": "uninterrupted",
+    "target": null,
+    "fraction": 0,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "097",
+    "split": "transfer",
+    "topic": "整理书桌",
+    "anchors": [
+      "文件",
+      "书本",
+      "电线",
+      "桌面"
+    ],
+    "prompt": "我在计划整理书桌。请按文件、书本、电线、桌面这个次序，每项给一句建议，一共四句。",
+    "commands": [
+      "等一下。",
+      "你刚刚讲到哪儿了？",
+      "继续。"
+    ],
+    "scenario": "pause",
+    "target": 2,
+    "fraction": 0.28,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "098",
+    "split": "transfer",
+    "topic": "整理书桌",
+    "anchors": [
+      "文件",
+      "书本",
+      "电线",
+      "桌面"
+    ],
+    "prompt": "整理书桌怎么安排好？按照文件、书本、电线、桌面的顺序说四句，分别提到这四项。",
+    "commands": [
+      "停止。",
+      "刚才最后一句是什么？",
+      "你继续说。"
+    ],
+    "scenario": "stop",
+    "target": 3,
+    "fraction": 0.57,
+    "aside": "",
+    "secondary": false
+  },
+  {
+    "id": "099",
+    "split": "transfer",
+    "topic": "整理书桌",
+    "anchors": [
+      "文件",
+      "书本",
+      "电线",
+      "桌面"
+    ],
+    "prompt": "和我说说整理书桌吧。按顺序把文件、书本、电线、桌面各说一句，别加开场白。",
+    "commands": [
+      "你先别说了。",
+      "你刚刚说到哪儿了？",
+      "好，接着讲。"
+    ],
+    "scenario": "aside",
+    "target": 2,
+    "fraction": 0.73,
+    "aside": "用一句话告诉我，一周有几天？",
+    "secondary": false
+  }
+]

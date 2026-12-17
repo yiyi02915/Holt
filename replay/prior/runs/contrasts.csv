@@ -1,0 +1,13 @@
+﻿metric,contrast,delta_pp,low,high
+task,C-A,7.5,-2.5,20.0
+joint,C-A,30.0,21.25,38.75
+resume,C-A,75.0,67.19,82.81
+task,C-B,35.0,23.75,46.25
+joint,C-B,30.0,21.25,38.75
+resume,C-B,75.0,67.19,82.81
+task,C-C0,38.75,26.25,50.0
+joint,C-C0,30.0,20.0,38.75
+resume,C-C0,75.0,67.19,82.81
+task,C-E,0.0,0.0,0.0
+joint,C-E,0.0,0.0,0.0
+resume,C-E,0.0,0.0,0.0

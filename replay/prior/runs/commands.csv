@@ -1,0 +1,17 @@
+﻿id,reference,expected,direct,direct_intent,text,detected,actual,input,endpoint_ms,asr_ms,asr_compute_ms
+0,停一下。,pause,拼命想。,chat,停一下。,True,pause,audio,319.69,109.62,210.35
+1,你刚才说到哪里了？,recall,你刚才说到哪里了？,recall,你刚才说到哪里了？,True,recall,audio,300.56,0.01,201.43
+2,继续往下说。,resume,继续往下说。,resume,继续往下说。,True,resume,audio,319.06,0.03,120.41
+3,暂停。,pause,暂停。,pause,暂停。,True,pause,audio,179.74,0.03,82.75
+4,你刚才说了什么？,recall,你刚才说了什么？,recall,你刚才说了什么？,True,recall,audio,240.73,0.01,140.61
+5,接着说吧。,resume,接着说吧。,resume,接着说吧。,True,resume,audio,261.6,0.01,125.41
+6,等一下。,pause,等一下。,pause,等一下。,True,pause,audio,320.37,0.04,101.15
+7,你刚刚讲到哪儿了？,recall,你刚刚讲到哪儿了？,recall,你刚刚讲到哪儿了？,True,recall,audio,280.22,0.01,193.11
+8,继续。,resume,积蓄。,chat,积蓄。,True,chat,audio,320.47,0.01,83.0
+9,停止。,pause,停止。,pause,停止。,True,pause,audio,180.74,0.03,85.01
+10,刚才最后一句是什么？,recall,刚才最后一句是什么？,recall,刚才最后一句是什么？,True,recall,audio,299.66,0.01,211.49
+11,你继续说。,resume,你继续说。,resume,你继续说。,True,resume,audio,320.16,0.01,121.74
+12,你先别说了。,pause,你先别说了。,pause,你先别说了。,True,pause,audio,320.69,0.04,139.04
+13,你刚刚说到哪儿了？,recall,你刚刚说过哪儿啊？,chat,你刚刚说过哪儿啊？,True,chat,audio,280.67,0.01,180.41
+14,好，接着讲。,resume,好，接着讲。,resume,好，接着讲。,True,resume,audio,320.37,0.01,156.11
+15,用一句话告诉我，一周有几天？,chat,用一句话告诉我：一周有几天。,chat,用一句话告诉我：一周有几天。,True,chat,audio,360.69,0.02,268.43

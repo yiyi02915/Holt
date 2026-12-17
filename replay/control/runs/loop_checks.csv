@@ -1,0 +1,6 @@
+﻿session,local_mute_ms,vad_hold_ms,backend_stop_ms,interrupt,recall,resume,pause_cue,error
+0,101.01,121.39,995.35,True,True,True,True,
+1,60.48,101.24,742.16,True,True,True,True,
+2,40.68,62.21,821.94,True,True,False,True,
+3,100.58,101.4,701.84,True,True,True,True,
+4,61.46,81.63,1281.37,True,False,True,True,

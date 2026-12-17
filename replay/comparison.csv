@@ -1,0 +1,21 @@
+﻿test,measure,denominator,unit,before,after,resynthesized,after_minus_before
+ASR,correct intent,15,passed,13,15,,2.0
+ASR,ordinary chat remains chat,12,passed,12,12,,0.0
+C replay,task,80,passed,42,51,51,9.0
+C replay,stop,64,passed,64,64,64,0.0
+C replay,recall,64,passed,51,64,64,13.0
+C replay,resume,64,passed,48,64,64,16.0
+C replay,double,16,passed,10,16,16,6.0
+C replay,joint,80,passed,33,51,51,18.0
+loopback,full interaction,5,passed,3,5,,2.0
+loopback,endpoint_ms,5,median ms,340.17,341.88,,1.71
+loopback,asr_compute_ms,5,median ms,248.66,246.22,,-2.44
+loopback,llm_or_plan_ms,5,median ms,523.07,533.45,,10.38
+loopback,tts_ms,5,median ms,1289.45,1082.14,,-207.31
+loopback,last_acoustic_to_play_ms,5,median ms,2241.32,2060.52,,-180.8
+loopback,stall_ms,5,median ms,520.0,0.0,,-520.0
+loopback,local_mute_ms,5,median ms,61.46,61.0,,-0.46
+loopback,backend_stop_ms,5,median ms,821.94,821.4,,-0.54
+synthesis tuning,first_ms,6,median ms,882.02,550.23,,-331.79
+synthesis tuning,starve_ms,6,median ms,509.54,0.0,,-509.54
+synthesis tuning,rtf,6,median ratio,0.739,0.4875,,-0.252

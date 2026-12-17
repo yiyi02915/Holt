@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holt全双工交互数字人</title><style>
+*{box-sizing:border-box}
+:root{
+ color-scheme:light dark;
+ --paper:#f5f5f7;--card:#fff;--ink:#1d1d1f;--soft:#686871;--line:#e5e6eb;--subtle:#f4f5f8;
+ --accent:#007aff;--link:#0664cb;--pale:#e9f3ff;--teal:#008a79;--aqua:#e1f7f2;
+ --mint:#e6f4ee;--pine:#166550;--mic-track:#176954;--voice-track:#408971;--grid:#dfe4ec;--bc:#8855d8;--cut:#d76216;--on-block:white;
+ --gap:clamp(14px,1.28vw,22px);--pad:clamp(17px,1.55vw,24px);--radius:25px;
+ --height:clamp(574px,calc(100dvh - 148px),855px);
+ font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+ color:var(--ink);background:var(--paper)
+}
+body,h1,h2,p,figure{margin:0}
+body{min-height:100dvh;background:radial-gradient(ellipse at 16% 40%,#e8eef8,transparent 65%)}
+button,input{font:inherit;color:inherit;min-width:0}
+button,input[type=checkbox],label{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);
+ background:var(--card);border-radius:30px;padding:9px 14px;transition:background .18s,transform .18s}
+button:hover{background:var(--subtle)}button:active{transform:scale(.97)}button:disabled{opacity:.56;cursor:default}
+input[type=checkbox]{accent-color:var(--accent)}
+:focus-visible{outline:3px solid #489afa;outline-offset:3px}
+header,main,footer{width:min(1520px,94%);margin:auto}
+header,footer,.row,.inline,.brand,.controls,.tag,.indicator,.lane,.key{display:flex;align-items:center;gap:9px}
+header,footer,.row,.lane{justify-content:space-between}
+header{height:86px}.brand{gap:11px}.brand h1{font-size:25px;letter-spacing:-.035em;line-height:1.2;font-weight:750}
+.brand h1 span{font-size:18px;font-weight:550;letter-spacing:-.01em;margin-left:10px}
+.logo{display:grid;place-items:center;border-radius:12px;width:39px;height:39px;background:var(--ink);color:var(--card)}
+.icon{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.indicator{font-size:13px;color:var(--soft);margin-right:8px}
+.indicator:before,#ear{display:inline-block;content:"";width:7px;height:7px;border-radius:50%;background:#bf913e}
+.online:before,#ear.hot{background:#20b67b;box-shadow:0 0 0 4px #3bbb7420}
+header button{font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1.29fr) minmax(0,1.04fr) minmax(298px,.89fr);gap:var(--gap)}
+article,aside,section{min-width:0;min-height:0}
+article,aside section{overflow:hidden;border-radius:var(--radius);box-shadow:0 6px 28px #19365808}
+.chat,aside section{background:var(--card);border:1px solid #2534560c;padding:var(--pad)}
+.stage,.chat,aside{height:var(--height);display:flex;flex-direction:column}
+.stage{background:#151518;color:white}
+.portrait{container-type:size;isolation:isolate;position:relative;flex:1;
+ background:radial-gradient(ellipse at 57% 76%,#63230e 0,#35110b 56%,#160607 88%)}
+#avatar{position:absolute;width:min(100cqw,100cqh);height:min(100cqw,100cqh);top:50%;left:50%;transform:translate(-50%,-50%);
+ mask-image:linear-gradient(to right,transparent,black 14%,black 86%,transparent)}
+#avatarState{position:absolute;top:43%;width:100%;text-align:center;font-size:14px;color:#ffffffb8}
+.overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#151518 0%,#151518ba 10%,transparent 31%);pointer-events:none}
+.stageTop{width:100%;position:absolute;top:0;z-index:2;padding:19px 20px;display:flex;justify-content:space-between}
+.tag,#timer{font-size:13px;font-weight:550;padding:7px 13px;border-radius:22px;background:#0d0b0aa6;backdrop-filter:blur(22px);border:1px solid #ffffff26}
+#timer,.timeline,#delay,#waiting,.scale,.lane small{font-variant-numeric:tabular-nums}
+#ear{background:#b4b5bb}
+#subtitle{position:absolute;left:5%;right:5%;bottom:12px;z-index:2;font-size:clamp(18px,1.65vw,25px);
+ font-weight:550;text-align:center;text-shadow:0 1px 8px #151518;overflow-wrap:anywhere;max-height:5.8em;overflow:auto}
+.dock{padding:3px clamp(16px,1.65vw,26px) 18px}
+.timeline{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#d0d2d9;margin:1px 0 5px}
+#duration{font-weight:500;letter-spacing:.015em;color:#f4f5fa}
+#bar{display:block;appearance:none;overflow:hidden;border-radius:9px;width:100%;border:0;background:#ffffff25;margin:0 auto 6px;height:5px}
+#bar::-webkit-progress-bar{background:transparent}
+#bar::-webkit-progress-value{background:linear-gradient(90deg,#3898ff,#b3dcff);border-radius:8px}
+#bar::-moz-progress-bar{background:#77bfff}
+.signal{display:flex;align-items:center;gap:8px;height:28px;justify-content:center;color:#d2d2d7;font-size:12px}
+#level{display:flex;align-items:center;gap:3px;overflow:hidden;height:100%;min-width:20px}
+#level i{flex:none;width:3px;border-radius:3px;height:var(--barh);background:#66666e;transition:background .1s}
+#level i.lit{background:#aed6ff}#waiting{color:#aed6ff;white-space:nowrap}
+.controls{margin:11px 0 12px;width:100%}
+.controls button{height:50px;background:#ffffff17;border:0;font-size:14px;flex:auto;padding:0 10px;white-space:nowrap}
+.controls button:hover{background:#ffffff31}
+#mic{background:#0878ee;font-size:15px;flex:2;font-weight:650}#mic:hover{background:#1684f5}
+#mic.danger{background:#e83534}
+#mic:before{content:"";width:19px;height:19px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='9' y='2' width='6' height='13' rx='3'/%3E%3Cpath d='M5 10a7 7 0 0 0 14 0m-7 7v5m-4 0h8' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+#mic.danger:before{mask:none;border-radius:4px;width:14px;height:14px}
+
+#hint{display:block;text-align:center;color:#bfc0c6;font-size:12px}
+h2{font-size:18px;line-height:1.4;font-weight:650;white-space:nowrap}
+h2 .icon{width:20px;height:20px}
+.chat{gap:14px}
+#delay,#memoryState{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:22px;
+ font-size:12px;color:var(--soft);background:var(--subtle);white-space:nowrap;font-weight:500}
+#delay.busy,#memoryState.ready{color:var(--link);background:var(--pale)}
+#delay.busy:before{content:"";height:6px;width:6px;border-radius:50%;background:currentColor}
+#delay.slow{color:#975000;background:#ff9f0a21}
+#responseHint{margin-top:-8px;font-size:13px;color:var(--soft);line-height:1.6}
+#history{flex:1;display:flex;flex-direction:column;min-height:70px;gap:10px;overflow-y:auto;scrollbar-width:thin;padding:7px 2px}
+.note{font-size:14px;line-height:1.8;background:var(--subtle);border-radius:14px;padding:13px 16px;white-space:pre-line}
+.bubble{padding:10px 15px;background:var(--subtle);align-self:flex-start;max-width:91%;border-radius:18px 18px 18px 6px;overflow-wrap:anywhere}
+.me{background:#0675ea;color:white;border-radius:18px 18px 6px 18px;align-self:flex-end}
+#partial{color:var(--link);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#partial:empty{display:none}
+form{padding:6px 6px 6px 14px;border:1px solid var(--line);display:flex;gap:8px;border-radius:28px;align-items:center}
+form:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #007aff15}
+#text{flex:1;border:none;outline:none;background:transparent}
+form button{border-radius:50%;padding:11px;color:white;background:var(--accent);border:0}form button:hover{background:#096cd3}
+#permission{font-size:13px;padding:10px;border-radius:10px;background:#fff1dd;color:#834c1a}
+#permission button{background:transparent;border:0;font-weight:bold;padding:3px;color:inherit}
+footer{font-size:12px;flex-wrap:wrap;margin-top:15px;gap:8px;color:var(--soft);padding-bottom:15px}
+footer label{display:inline-flex;gap:4px;align-items:center}
+aside{gap:var(--gap)}
+aside section{display:flex;flex-direction:column}
+.tracks{flex:0 0 clamp(281px,45%,363px);container-type:inline-size}
+.period{display:inline-flex;padding:3px;background:var(--subtle);border-radius:10px;gap:1px}
+.period button{background:transparent;border:0;border-radius:8px;font-size:12px;padding:4px 8px;color:var(--soft);white-space:nowrap}
+.period [aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px #1019321c;color:var(--ink);font-weight:600}
+.lanes{
+ position:relative;flex:1;min-height:0;margin-top:12px;display:grid;
+ grid-template-columns:41px minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr)) 19px;
+ padding:9px 13px 7px;background:var(--mint);border-radius:15px;color:var(--pine)
+}
+.lane{font-size:12px;font-weight:650;justify-content:flex-start;gap:4px;line-height:1}
+.lane i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.24}
+.lane.live i{opacity:1;box-shadow:0 0 0 3px #0a977522}
+.plot{position:relative;min-width:0;overflow:hidden;cursor:crosshair;touch-action:pan-y}
+.plot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plot:focus-within{box-shadow:inset 0 0 0 1px var(--pine)}
+.scale{grid-column:2;display:flex;justify-content:space-between;position:relative;
+ font-size:10px;opacity:.87;line-height:14px;padding-top:3px;border-top:1.5px solid currentColor}
+.scale:after{content:"";height:5px;width:5px;position:absolute;right:0;top:-3.6px;
+ border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.legend,.legend>span,#inspect{display:flex;align-items:center}
+.legend{margin:10px 0;gap:16px;font-size:12px;line-height:18px;font-weight:550}
+.legend>span{gap:5px;white-space:nowrap}
+.legend i{width:9px;height:9px;border-radius:3px;background:currentColor}
+.legend .bc{color:var(--bc)}.legend .cut{color:var(--cut)}
+.legend b{font-weight:650;font-variant-numeric:tabular-nums}
+.legend [lang]{font-size:11px;font-weight:500;color:var(--soft)}
+#inspect{background:var(--subtle);border-radius:10px;padding:8px 10px;min-height:34px;
+ font-size:12px;line-height:18px;gap:9px;white-space:nowrap}
+#chunkId{font-weight:600;font-variant-numeric:tabular-nums}
+#chunkText{color:var(--soft);overflow:hidden;text-overflow:ellipsis}
+@container(max-width:288px){
+ .lanes{grid-template-columns:34px minmax(0,1fr);padding-inline:9px}
+ .legend{font-size:11px;gap:10px}.legend>span{gap:4px}.legend [lang]{font-size:10px}
+ #inspect{font-size:11px;gap:6px;padding:7px 8px}
+}
+@media(min-width:1061px) and (max-height:805px){
+ .legend{margin:6px 0}#inspect{padding-block:5px;min-height:28px}
+}
+.memory{flex:1;gap:clamp(11px,1.7vh,18px)}
+.details{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.entry{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+.entry+.entry{border-top:1px solid var(--line);padding-top:14px}
+.key{justify-content:center;width:26px;height:26px;border-radius:9px;background:var(--pale);color:var(--link)}
+.key .icon{width:16px;height:16px}.key.last{background:var(--aqua);color:var(--teal)}
+.entry small{color:var(--soft);font-size:12px;line-height:25px}
+.entry p{margin-top:3px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.entry p.empty{color:var(--soft);font-size:13px}
+.btns{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.btns button{background:var(--subtle);border:0;border-radius:13px;color:var(--link);font-size:13px;
+ padding:10px 12px;min-height:40px;justify-content:flex-start;gap:7px}
+.btns button:hover{background:var(--pale)}
+.btns .icon{width:16px;height:16px}
+.btns .arrow{margin-left:auto;width:14px}
+@media(min-width:1061px) and (max-height:760px){
+ :root{--pad:16px;--height:clamp(554px,calc(100dvh - 119px),660px)}
+ header{height:69px}.tracks{flex-basis:268px}.lanes{margin-top:9px}
+ .details{gap:10px}.entry+.entry{padding-top:9px}.btns button{min-height:35px;padding:8px 11px}
+ .controls{margin:8px 0 10px}.controls button{height:44px}.dock{padding-bottom:13px}footer{margin-top:10px}
+}
+@media(max-width:1220px){
+ header,main,footer{width:96%}h2{font-size:16px}h2 .icon{width:18px}.chat{padding:17px}
+ .controls{gap:6px}.controls button{padding:0 9px}#mic{font-size:14px}
+ .period button{padding:4px 6px}.btns button{font-size:12px}.stageTop{padding:16px}
+}
+@media(max-width:1060px){
+ header{height:72px}header,main,footer{width:94%}
+ main{grid-template-columns:1.08fr 1fr}.stage,.chat{height:clamp(524px,66dvh,690px)}
+ aside{grid-column:1/-1;display:grid;grid-template-columns:1.08fr 1fr;height:auto}
+ .tracks,.memory{height:324px}.memory{gap:12px}.details{gap:10px}.entry+.entry{padding-top:9px}
+}
+@media(max-width:740px){
+ :root{--radius:21px;--gap:12px;--pad:16px}
+ header,main,footer{width:min(94%,545px)}header{height:70px}
+ main{grid-template-columns:100%;grid-template-areas:"portrait" "tracks" "chat" "memory"}
+ .stage{grid-area:portrait;height:clamp(420px,60dvh,550px)}.chat{grid-area:chat;height:clamp(335px,53dvh,515px)}
+ aside{display:contents}.tracks{grid-area:tracks;height:285px}.memory{grid-area:memory;min-height:295px;height:auto}
+ .lanes{margin-top:9px}.details{max-height:270px;flex:auto}
+ .chat{gap:11px}.stageTop{padding:14px 16px}#history{min-height:95px}
+ .dock{padding:0 14px 13px}.controls{margin:7px 0 0}.controls button{height:44px}
+ #hint{display:none}.signal{height:23px;font-size:11px}#waiting{font-size:11px}.tag,#timer{font-size:12px;padding:5px 10px}
+ .brand h1{font-size:21px}.brand h1 span{display:block;font-size:12px;margin:3px 0 0}.brand .logo{width:34px;height:34px}
+ header button{font-size:12px;padding:7px 11px}.indicator{font-size:0;gap:0;margin-right:4px}
+ footer{font-size:11.5px;gap:4px}footer span{margin-left:4px}
+}
+@media(max-width:485px){
+ #avatar{width:100%;height:100%;mask-image:none;object-fit:cover;object-position:center 32%}
+ .controls button{font-size:13px;padding:0 7px}.controls .icon{width:15px}#mic{font-size:13px}#mic:before{width:16px}
+}
+@media(max-width:360px){
+ .controls .icon,.brand .logo{display:none}.controls button{padding:0 6px}
+ .brand h1 span{font-size:11px}#delay{padding:5px 8px}.chat{padding:13px}.row{gap:5px}
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#111113;--ink:#f5f5f7;--card:#1d1d20;--subtle:#2c2c31;--line:#3a3a40;--soft:#acacb6;
+ --link:#72b7ff;--teal:#56d6bf;--pale:#1a324e;--aqua:#103935;--mint:#15322b;--pine:#a0e7ce;--mic-track:#75e1bf;--voice-track:#57bea1;--grid:#424750;--bc:#c3a5ff;--cut:#ffab64;--on-block:#121218}
+ body{background:var(--paper)}.chat,aside section{border-color:#303034}
+ #delay.slow{color:#ffbf63}input::placeholder{color:#a8a8af}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><header>
+ <div class="brand"><span class="logo"><svg class="icon" style="width:24px;height:24px;stroke-width:2.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11v3m5-7v11M12 2v20M17 6v11m5-8v5"/></svg></span><h1>Holt<span>全双工交互数字人</span></h1></div>
+ <div class="inline"><span class="indicator" id="net">正在连接</span><button id="reset" title="重新开始，清空本次进度"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新对话</button></div>
+</header>
+<main>
+<article class="stage" aria-label="语音通话">
+ <div class="portrait">
+ <canvas width="512" height="512" id="avatar" aria-label="Holt 的 UE5 MetaHuman 形象"></canvas>
+ <div class="stageTop"><div class="tag"><i id="ear"></i><span id="status" role="status">准备就绪</span></div><span id="timer" title="麦克风开启时长">00:00</span></div>
+ <span id="avatarState">载入本机形象…</span>
+ <div class="overlay"></div><div id="subtitle">你好，今天想聊些什么？</div>
+ </div>
+ <div class="dock">
+ <div class="timeline"><span id="sentence">回答进度</span><span id="duration">00:00 <span>/</span> --:--</span></div>
+ <progress id="bar" value="0" max="1" aria-label="播放进度"></progress>
+ <div class="signal"><span id="signalLabel">麦克风未开</span><div id="level" aria-hidden="true"><i style="--barh:6px"></i><i style="--barh:9px"></i><i style="--barh:13px"></i><i style="--barh:8px"></i><i style="--barh:12px"></i><i style="--barh:18px"></i><i style="--barh:11px"></i><i style="--barh:9px"></i><i style="--barh:16px"></i><i style="--barh:21px"></i><i style="--barh:13px"></i><i style="--barh:10px"></i><i style="--barh:19px"></i><i style="--barh:24px"></i><i style="--barh:17px"></i><i style="--barh:10px"></i><i style="--barh:15px"></i><i style="--barh:21px"></i><i style="--barh:11px"></i><i style="--barh:17px"></i><i style="--barh:8px"></i><i style="--barh:13px"></i><i style="--barh:7px"></i><i style="--barh:10px"></i><i style="--barh:6px"></i></div><span id="waiting" role="status"></span></div>
+ <div class="controls">
+ <button id="quiet" disabled title="暂停回答并保留进度，麦克风继续倾听"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>暂停</button>
+ <button id="mic">开启麦克风</button>
+ <button id="resume" disabled title="从还没说完的第一句接着说" data-say="继续"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg>继续</button>
+ </div>
+ <small id="hint">直接开口就能打断，暂停后可说「继续」。</small>
+ </div>
+</article>
+<article class="chat">
+ <div class="row"><h2 class="inline"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a3 3 0 0 1 -3 3H9L3 22V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3ZM8 8h8M8 13h5"/></svg>实时对话</h2>
+ <span id="delay" title="从停止说话或发送文字，到浏览器开始播放回答的时间">等待对话</span></div>
+ <div id="responseHint">随时可以插话，我会等你说完。</div>
+ <div id="permission" hidden>当前页面无法使用麦克风。请在 Edge 或 Chrome 打开同一地址，在地址栏允许麦克风。<button id="copyLink">复制地址</button></div>
+ <div role="log" aria-live="polite" id="history"></div>
+ <div id="partial"></div>
+ <form><input aria-label="输入问题" placeholder="也可以打字，按回车发送" id="text" maxlength="200" autocomplete="off"><button aria-label="发送"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button></form>
+</article>
+<aside aria-label="语音动态与对话记忆">
+ <section class="tracks" aria-labelledby="trackTitle">
+  <div class="row">
+   <h2 id="trackTitle" class="inline"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8v8m4-12v16m4-12v8m4-10v12m4-9v6"/></svg>全双工音轨</h2>
+   <div class="period" role="group" aria-label="音轨时间范围">
+    <button id="shortRange" aria-pressed="true">12 秒</button>
+    <button id="longRange" aria-pressed="false">30 秒</button>
+   </div>
+  </div>
+  <figure class="lanes" aria-label="按采集与播放时刻对齐的实时音轨，右端为现在">
+   <div class="lane" title="每格汇总半秒内收到的音频">分块</div>
+   <div class="plot"><canvas id="chunkTrack" role="img" aria-label="每半秒一个音频块，空缺表示没有音频流" tabindex="0"></canvas></div>
+   <div class="lane" id="userLane">你<i></i></div>
+   <div class="plot"><canvas id="userTrack" role="img" aria-label="你的语音，使用左右方向键浏览片段" tabindex="0"></canvas></div>
+   <div class="lane" id="holtLane">Holt<i></i></div>
+   <div class="plot"><canvas id="holtTrack" role="img" aria-label="Holt 实际播放的语音片段" tabindex="0"></canvas></div>
+   <div class="lane">交互</div>
+   <div class="plot"><canvas id="eventTrack" role="img" aria-label="附和与打断，虚线指向你开口的位置" tabindex="0"></canvas></div>
+   <figcaption class="scale" id="ruler"><span>−12s</span><span>−8s</span><span>−4s</span><span>现在</span></figcaption>
+  </figure>
+  <div class="legend" aria-label="当前时间范围内的交互次数">
+   <span class="bc"><i></i>附和 <span lang="en">Backchannel</span><b id="bcCount">0</b></span>
+   <span class="cut"><i></i>打断 <span lang="en">Interrupt</span><b id="cutCount">0</b></span>
+  </div>
+  <div id="inspect"><strong id="chunkId">语音片段</strong><span id="chunkText">每格 0.5 秒，点按查看详情</span></div>
+ </section>
+ <section class="memory" aria-labelledby="memoryTitle">
+  <div class="row"><h2 class="inline" id="memoryTitle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7C8 4 5 4 2 5v14q5-2 10 2q5-4 10-2V5Q18 3 12 7v14"/></svg>对话记忆</h2><span id="memoryState">本次对话</span></div>
+  <div class="details">
+   <div class="entry"><span class="key"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a3 3 0 0 1 -3 3H9L3 22V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3ZM8 8h8M8 13h5"/></svg></span><div><small id="topicLabel">最近话题</small><p id="topic" class="empty">还没有开始对话</p></div></div>
+   <div class="entry"><span class="key last"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></svg></span><div><small>Holt 上次说到</small><p id="memory" class="empty">这里会保留说完的最后一句。</p></div></div>
+  </div>
+  <div class="btns">
+   <button id="recall" disabled title="重播 Holt 已经说完的最后一句" data-say="你刚才说到哪儿了？"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 10a9 9 0 1 1 2 8M12 8v4l3 2"/></svg>重听 Holt 上一句<svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+   <button id="recallUser" disabled title="让 Holt 复述你上次说的内容" data-say="我刚才说了什么？"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4m-3 0h6"/></svg>复述我的上一句<svg class="icon arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+  </div>
+ </section>
+</aside>
+</main>
+<footer>
+ <label><input type="checkbox" id="privacy">在服务器内存中临时保留文字和计时，最长 30 分钟</label>
+ <span>麦克风音频不保存</span>
+</footer>
+
+<script src="/studio.js"></script></body></html>

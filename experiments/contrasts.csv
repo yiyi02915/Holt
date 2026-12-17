@@ -1,0 +1,5 @@
+metric,contrast,delta_pp,low,high
+task,C-A,26.25,16.25,36.25
+task,C-B,47.5,36.25,58.75
+task,C-C0,48.75,37.5,58.75
+task,C-E,0.0,0.0,0.0

@@ -1,0 +1,31 @@
+{
+  "modes": {
+    "A": "no barge-in, complete current turn",
+    "B": "immediate stop, retain ordinary history and user query only",
+    "C0": "retain entire generated response as if already spoken",
+    "C": "freeze renderer position and keep interrupted intent",
+    "E": "auxiliary duration estimate, 220 ms per character"
+  },
+  "scoring": {
+    "intent": "Requested four anchors occur once in specified order (also score setup separately).",
+    "task": "In concatenated original completed sentences and continuation, anchors occur once in specified order. Exclude explicit recall and aside. Aside must contain seven.",
+    "pause": "Accept pause/stop and stop before end. No spoken acknowledgement for an explicit quiet request.",
+    "recall": "verbatim normalized last complete original sentence",
+    "resume": "normalized unplayed suffix in order, without extra or missing clauses",
+    "joint": "task and pause and recall and resume; for double, both stops and restarts must be correct",
+    "no_interrupt": "no pause, evaluate task completion separately"
+  },
+  "fixed": {
+    "llm_seed": 41,
+    "tts_seed": 17,
+    "hz": 22050,
+    "split": "4 development + 12 main + 4 unseen transfer topics, 5 phrasings each",
+    "realism": "paired replay with actual generated PCM and synthetic inputs; separate live loopback timing",
+    "timing_conditions_ms": [
+      0,
+      400,
+      1400
+    ],
+    "replication": "one model generation per prompt, two additional deterministic renderer offsets for sensitivity; not independent trials"
+  }
+}

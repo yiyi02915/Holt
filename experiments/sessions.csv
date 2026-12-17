@@ -1,0 +1,11 @@
+version,session,turn,intent,endpoint_ms,asr_compute_ms,asr_residual_ms,llm_or_plan_ms,tts_ms,server_ms,last_acoustic_to_play_ms,stall_ms,interrupt,recall,resume,pause_cue,local_mute_ms,backend_stop_ms
+before,0,1,chat,340.2,248.66,0.01,550.98,1291.9,2183.6,2261.56,520,True,True,True,True,101.01,995.35
+before,1,1,chat,340.1,254.57,0.03,515.46,1289.5,2145.39,2220.51,600,True,True,True,True,60.48,742.16
+before,2,1,chat,340.42,246.6,0.01,630.38,1283.33,2254.43,2341.25,480,True,True,False,True,40.68,821.94
+before,3,1,chat,339.93,249.01,0.01,523.07,1289.45,2152.74,2241.32,520,True,True,True,True,100.58,701.84
+before,4,1,chat,340.17,243.26,0.02,497.61,1271.1,2109.16,2180.74,420,True,False,True,True,61.46,1281.37
+after,0,1,chat,340.3,246.22,0.02,524.66,1082.14,1947.72,2040.88,40,True,True,True,True,101.06,1003.58
+after,1,1,chat,360.9,265.33,0.03,550.89,1074.37,1986.72,2080.46,0,True,True,True,True,60.42,742.3
+after,2,1,chat,359.45,259.76,0.02,533.45,1047.89,1941.08,2023.24,0,True,True,True,True,40.21,821.4
+after,3,1,chat,340.56,245.66,0.02,534.09,1101.97,1976.99,2060.52,0,True,True,True,True,101.45,702.53
+after,4,1,chat,341.88,243.82,0.02,530.94,1185.15,2058.28,2140.99,0,True,True,True,True,61.0,1281.77

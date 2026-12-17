@@ -1,0 +1,13 @@
+﻿id,reference,expected,direct,direct_intent,text,detected,actual,input,endpoint_ms,asr_ms,asr_compute_ms
+15,积蓄。,chat,积蓄。,chat,积蓄。,True,chat,audio,320.24,0.01,79.56
+16,我的积蓄不太多。,chat,我的积蓄不太多。,chat,我的积蓄不太多。,True,chat,audio,380.38,0.01,208.38
+17,我想聊聊怎么攒钱。,chat,我想聊聊怎么攒钱。,chat,我想聊聊怎么攒钱。,True,chat,audio,420.68,18.8,356.62
+18,我想听一首歌。,chat,我想听一首歌。,chat,我想听一首歌。,True,chat,audio,319.1,0.01,141.3
+19,你刚说的地方在哪里？,chat,你刚说的地方在哪里？,chat,你刚说的地方在哪里？,True,chat,audio,339.54,0.02,242.79
+20,雨停了吗？,chat,雨停了吗？,chat,雨停了吗？,True,chat,audio,241.89,0.01,119.89
+21,继续教育是什么意思？,chat,借叙赵宇是什么意思？,chat,借叙赵宇是什么意思？,True,chat,audio,359.18,0.01,273.31
+22,暂停键在哪里？,chat,暂停键在哪里？,chat,暂停键在哪里？,True,chat,audio,239.81,0.02,123.86
+23,我并没有让你停。,chat,我并没有让你听。,chat,我并没有让你听。,True,chat,audio,319.4,0.01,143.08
+24,说到哪儿算哪儿吧。,chat,说到哪儿算哪儿吧。,chat,说到哪儿，算哪儿吧。,True,chat,audio,340.38,0.01,256.62
+25,刚才那种音乐叫什么名字？,chat,刚才那种音乐叫什么名字？,chat,打开那种音乐，叫什么名字？,True,chat,audio,380.51,0.01,284.59
+26,这个想法挺有趣的。,chat,真的想法挺有趣的。,chat,真的想法挺有趣的。,True,chat,audio,320.29,0.01,161.38

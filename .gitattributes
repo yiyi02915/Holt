@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Preserve all measurements byte for byte, including original CSV record terminators.
+*.csv -text
+*.json -text
+*.sha256 -text
+experiments/SHA256SUMS.txt -text

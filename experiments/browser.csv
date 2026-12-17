@@ -1,0 +1,10 @@
+event,clip,at_ms,samples,word
+first_audio,,2348.3,0,
+clip,2,2698,,
+backchannel,,3595.7,27776,嗯。
+clip,3,3711.6,,
+backchannel,,4581.5,49280,对。
+clip,0,5457.7,,
+muted,,5934.1,79744,
+frozen,,5934.2,79744,
+stop,,6918.3,79744,
