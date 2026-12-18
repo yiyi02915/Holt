@@ -6,7 +6,7 @@
 
 [![Holt demonstration](demo/cover.jpg)](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4)
 
-[Download demo · 02:37](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4) · [Scenes and expected behavior](demo/) · [Bilingual subtitles](demo/Holt_Demo.srt) · [Release v2.0.1](https://github.com/yiyi02915/Holt/releases/tag/v2.0.1)
+[Download demo · 03:14](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4) · [Scenes and expected behavior](demo/) · [Bilingual subtitles](demo/Holt_Demo.srt) · [Release v2.0.1](https://github.com/yiyi02915/Holt/releases/tag/v2.0.1)
 
 Holt keeps speaking through brief listener acknowledgments such as “嗯” and “对”. When the listener takes the floor, Holt can pause, answer a side question and resume from the first unfinished sentence. The browser reports how many audio samples it played. The controller uses that position to separate the completed prefix from the remaining reply.
 

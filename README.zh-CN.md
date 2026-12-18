@@ -6,7 +6,7 @@
 
 [![Holt demonstration](demo/cover.jpg)](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4)
 
-[下载视频 · 02:37](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4) · [剧本和预期行为](demo/) · [双语字幕](demo/Holt_Demo.srt) · [版本 v2.0.1](https://github.com/yiyi02915/Holt/releases/tag/v2.0.1)
+[下载视频 · 03:14](https://github.com/yiyi02915/Holt/releases/download/v2.0.1/Holt_Demo.mp4) · [剧本和预期行为](demo/) · [双语字幕](demo/Holt_Demo.srt) · [版本 v2.0.1](https://github.com/yiyi02915/Holt/releases/tag/v2.0.1)
 
 Holt 用浏览器已播放的采样点数记录进度。用户说“嗯”“对”一类简短附和时，系统尽量保持连续播放。用户明确要求停下时，系统保留原问题、最后完整播放的句子和未完成内容。用户可以插问，再说“继续”从未说完的那句话接着听。
 
